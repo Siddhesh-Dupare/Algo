@@ -1,0 +1,24 @@
+#pragma once
+
+#include <SDL3/SDL.h>
+#include "./config.h"
+
+class App {
+private:
+  SDL_Window* m_window;
+  SDL_Renderer* m_renderer;
+
+  bool running;
+
+  void destroy();
+public:
+  App();
+  ~App();
+
+  bool isRunning() { return running; }
+
+  void init();
+  void handleEvents();
+  void render();
+  void update(double FIXED_DT);
+};
