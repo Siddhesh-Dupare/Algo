@@ -10,7 +10,7 @@ import {
 
 export default function Header() {
   return (
-    <div className="flex justify-center items-center">
+    <div className="flex text-foreground justify-center items-center">
       <NavigationMenu>
         <NavigationMenuList>
           <NavigationMenuItem>
