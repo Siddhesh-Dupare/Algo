@@ -15,15 +15,12 @@ const Sun = ({ isDark = false, onClick, ...props }: SunProps) => {
 
   function handleClick(e: React.MouseEvent<SVGSVGElement>) {
 
-    // isDark = theme BEFORE this click, so animate toward the opposite state
     if (!isDark) {
-      // going to dark -> white fill
       gsap.to(circleRef.current, {
         duration: 0.8,
         fill: "#fff",
       });
     } else {
-      // going to light -> black fill
       gsap.to(circleRef.current, {
         duration: 0.8,
         fill: "#000",
@@ -45,7 +42,7 @@ const Sun = ({ isDark = false, onClick, ...props }: SunProps) => {
       {...props}
       viewBox="0 0 1024 1024"
       fill="none"
-      className="cursor-pointer w-10 h-10 text-foreground"
+      className="cursor-pointer w-7 h-7 text-foreground"
       onClick={handleClick}
     >
       <defs>

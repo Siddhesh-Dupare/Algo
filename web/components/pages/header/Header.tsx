@@ -1,44 +1,18 @@
 "use client";
 
-import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
 
-import GitHub from "@/components/src/assets/Github";
 import ThemeToggler from "../theme-toggler/ThemeToggler";
-
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuList,
-  NavigationMenuLink,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
+import HeaderNavigation from "./HeaderNavigation";
 
 export default function Header() {
 
   return (
-    <div className="flex justify-around items-center">
-      <div className="text-foreground">
-        <NavigationMenu>
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                render={<Link href="/">Home</Link>}
-              />
-            </NavigationMenuItem>
+    <div className="mx-5 my-2 flex justify-between items-center">
+      <HeaderNavigation />
 
-            <NavigationMenuItem>
-              <NavigationMenuLink
-                className={navigationMenuTriggerStyle()}
-                render={<Link href="/">Playground</Link>}
-              />
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-      </div>
-
-      <div className="flex items-center">
-        <GitHub className="w-8 h-8 text-foreground transition-colors cursor-pointer" />
+      <div className="flex justify-center items-center gap-2">
+        <Separator orientation="vertical" className="h-7 bg-secondary" />
         <ThemeToggler />
       </div>
     </div>
