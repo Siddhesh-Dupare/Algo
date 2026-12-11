@@ -17,8 +17,9 @@ export default function Home() {
             </p>
           </div>
         </div>
-
       </section>
+
+      <section className="py-20"></section>
     </div>
   );
 }
