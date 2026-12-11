@@ -1,24 +1,29 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 
 import type { SVGProps } from "react";
 
-const Sun = (props: SVGProps<SVGSVGElement>) => {
+interface SunProps extends SVGProps<SVGSVGElement> {
+  isDark?: boolean;
+}
+
+const Sun = ({ isDark = false, onClick, ...props }: SunProps) => {
   const raysRef = useRef<SVGGElement>(null);
   const circleRef = useRef<SVGCircleElement>(null);
-  const [clicked, setClicked] = useState(false);
 
-  function handleClick() {
-    setClicked((prevClicked) => !prevClicked);
+  function handleClick(e: React.MouseEvent<SVGSVGElement>) {
 
-    if (clicked) {
+    // isDark = theme BEFORE this click, so animate toward the opposite state
+    if (!isDark) {
+      // going to dark -> white fill
       gsap.to(circleRef.current, {
         duration: 0.8,
         fill: "#fff",
       });
     } else {
+      // going to light -> black fill
       gsap.to(circleRef.current, {
         duration: 0.8,
         fill: "#000",
@@ -31,15 +36,17 @@ const Sun = (props: SVGProps<SVGSVGElement>) => {
       duration: 0.8,
       ease: "power2.inOut",
     });
+
+    onClick?.(e);
   }
 
   return (
     <svg
+      {...props}
       viewBox="0 0 1024 1024"
       fill="none"
-      className="cursor-pointer w-10 h-10"
+      className="cursor-pointer w-10 h-10 text-foreground"
       onClick={handleClick}
-      {...props}
     >
       <defs>
         <line

@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 
 import GitHub from "@/components/src/assets/Github";
-import Sun from "@/components/src/assets/Sun";
+import ThemeToggler from "../theme-toggler/ThemeToggler";
 
 import {
   NavigationMenu,
@@ -12,6 +14,7 @@ import {
 } from "@/components/ui/navigation-menu";
 
 export default function Header() {
+
   return (
     <div className="flex justify-around items-center">
       <div className="text-foreground">
@@ -21,14 +24,14 @@ export default function Header() {
               <NavigationMenuLink
                 className={navigationMenuTriggerStyle()}
                 render={<Link href="/">Home</Link>}
-              ></NavigationMenuLink>
+              />
             </NavigationMenuItem>
 
             <NavigationMenuItem>
               <NavigationMenuLink
                 className={navigationMenuTriggerStyle()}
                 render={<Link href="/">Playground</Link>}
-              ></NavigationMenuLink>
+              />
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
@@ -36,7 +39,7 @@ export default function Header() {
 
       <div className="flex items-center">
         <GitHub className="w-8 h-8 text-foreground transition-colors cursor-pointer" />
-        <Sun />
+        <ThemeToggler />
       </div>
     </div>
   );
