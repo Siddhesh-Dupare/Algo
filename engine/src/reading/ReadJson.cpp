@@ -12,7 +12,11 @@ void ReadJson::readJson() {
   try {
     json data = json::parse(file);
 
-    std::cout << data.dump() << std::endl;
+    for (const auto& [key, value] : data.items()) {
+      for (const auto& [phaseKey, phase] : data.at(key).items())
+        steps_.push_back(phase);
+    }
+
   } catch (const json::parse_error& error) {
     std::cerr << "JSON Parse error: " << error.what() << std::endl;
   }

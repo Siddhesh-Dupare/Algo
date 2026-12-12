@@ -1,7 +1,17 @@
 {
   "frame_1": {
-    "variable_type": "Array",
-    "variable_name": "array",
-    "variable_data": "[1, 2, 3, 4, 5]"
+    "initialization": {
+      "variable_type": "Array",
+      "variable_name": "array",
+      "variable_data": "[1, 2, 3, 4, 5]",
+      "arraySize": 5
+    }
+  },
+  "frame_2": {
+    "declaration": {
+      "variable_type": "int",
+      "variable_name": "fruits",
+      "arraySize": 7
+    }
   }
 }

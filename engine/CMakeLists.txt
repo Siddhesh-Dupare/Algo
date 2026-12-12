@@ -35,6 +35,7 @@ add_executable(game
   main.cpp
   src/App.cpp
   src/reading/ReadJson.cpp
+  src/objects/square/Square.cpp
 )
 
 target_link_libraries(game PRIVATE

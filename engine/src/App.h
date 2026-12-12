@@ -2,6 +2,8 @@
 
 #include <SDL3/SDL.h>
 #include "./config.h"
+#include "./objects/square/Square.h"
+#include "./reading/ReadJson.h"
 
 class App {
 private:
@@ -11,6 +13,9 @@ private:
   bool running;
 
   void destroy();
+
+  ReadJson read;
+  Square square;
 public:
   App();
   ~App();
