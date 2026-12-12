@@ -26,6 +26,12 @@ void App::init() {
     running = false;
     return;
   }
+
+  if (!SDL_SetRenderVSync(m_renderer, 1)) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to set vsync %s", SDL_GetError());
+    running = false;
+    return;
+  }
 }
 
 void App::handleEvents() {

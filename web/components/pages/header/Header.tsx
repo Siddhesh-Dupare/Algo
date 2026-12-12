@@ -6,7 +6,6 @@ import ThemeToggler from "../theme-toggler/ThemeToggler";
 import HeaderNavigation from "./HeaderNavigation";
 
 export default function Header() {
-
   return (
     <div className="mx-5 my-2 flex justify-between items-center">
       <HeaderNavigation />

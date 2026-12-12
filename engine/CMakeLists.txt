@@ -16,12 +16,42 @@ FetchContent_Declare(
 set(SDL_TESTS OFF CACHE BOOL "" FORCE)
 set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
 
+FetchContent_Declare(
+  json
+  URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+)
+
+FetchContent_Declare(
+  Catch2
+  GIT_REPOSITORY https://github.com/catchorg/Catch2.git 
+  GIT_TAG v3.16.1
+)
 
 FetchContent_MakeAvailable(SDL3)
+FetchContent_MakeAvailable(json)
+FetchContent_MakeAvailable(Catch2)
 
 add_executable(game
   main.cpp
   src/App.cpp
+  src/reading/ReadJson.cpp
 )
 
-target_link_libraries(game PRIVATE SDL3::SDL3)
+target_link_libraries(game PRIVATE
+  SDL3::SDL3
+  nlohmann_json::nlohmann_json
+)
+
+target_compile_definitions(game PRIVATE
+  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/reading/config.json"
+)
+
+# Testing framework
+add_executable(test
+  tests/test.cpp
+  src/reading/ReadJson.cpp
+)
+target_link_libraries(test PRIVATE
+  Catch2::Catch2WithMain
+  nlohmann_json::nlohmann_json
+)
