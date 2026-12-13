@@ -34,6 +34,8 @@ FetchContent_MakeAvailable(Catch2)
 add_executable(game
   main.cpp
   src/App.cpp
+  src/Playback.cpp
+  src/FrameRenderer.cpp
   src/reading/JsonManager.cpp
   src/objects/square/Square.cpp
 )

@@ -40,8 +40,11 @@ void App::init() {
     return;
   }
 
-  playing = true;
-  frameTimer = 0.0;
+  const auto& steps = jsonManager.getSteps();
+
+  playback = std::make_unique<Playback>(steps);
+  playback->play();
+  frameRenderer = std::make_unique<FrameRenderer>(m_renderer);
 
 }
 
@@ -64,40 +67,18 @@ void App::render() {
   SDL_SetRenderDrawColor(m_renderer, 30, 30, 30, SDL_ALPHA_OPAQUE);
   SDL_RenderClear(m_renderer);
 
-  const auto& steps = jsonManager.getSteps();
-  if (!steps.empty())
-    drawFrame(steps[std::min(currentFrame, steps.size() - 1)]);
+  if (playback && frameRenderer) {
+    const Frame* current = playback->current();
+    if (current)
+      frameRenderer->draw(*current);
+  }
 
   SDL_RenderPresent(m_renderer);
 }
 
 void App::update(double FIXED_DT) {
-  if (!playing) return;
-
-  const auto& steps = jsonManager.getSteps();
-  if (steps.empty()) return;
-
-  frameTimer += FIXED_DT;
-  if (frameTimer >= FRAME_SECONDS) {
-    frameTimer = 0.0;
-    if (currentFrame + 1 < steps.size())
-      ++currentFrame;
-    else 
-      playing = false;
-  }
-}
-
-void App::drawFrame(const Frame& frame) {
-  for (const Phases& phase : frame.phases) {
-    if (const auto* init = std::get_if<Initialization>(&phase)) {
-      square.resize(init->size);
-      square.createSquares(m_renderer, 100, 100, 100, 100, 10);
-    }
-    else if (const auto* decl = std::get_if<Declaration>(&phase)) {
-      square.resize(decl->size);
-      square.createSquares(m_renderer, 100, 200, 100, 100, 10);
-    }
-  }
+  if (playback)
+    playback->update(FIXED_DT);
 }
 
 void App::destroy() {
