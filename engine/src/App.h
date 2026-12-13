@@ -4,6 +4,7 @@
 #include "./config.h"
 #include "./objects/square/Square.h"
 #include "./reading/JsonManager.h"
+#include "./schema/Schema.h"
 
 class App {
 private:
@@ -11,7 +12,6 @@ private:
   SDL_Renderer* m_renderer;
 
   bool running;
-
   void destroy();
 
   JsonManager jsonManager;

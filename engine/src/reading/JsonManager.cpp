@@ -8,10 +8,6 @@ bool JsonManager::loadJson() {
     return false;
   }
 
-  return true;
-}
-
-void JsonManager::readJson() {
   try {
     json data = json::parse(file);
 
@@ -30,14 +26,21 @@ void JsonManager::readJson() {
           Initialization init;
           init.type = phase.value("type", "");
           init.name = phase.value("name", "");
-          init.value = phase.value("value", 0); 
+
+          json raw = phase.value("value", json()); 
+          init.value = raw.is_string() ? json::parse(raw.get<std::string>()) : raw;
+
           init.size = phase.value("size", 0);
+
+          frame.phases.push_back(init);
         }
         else if (phaseKey == "declaration") {
           Declaration decl;
           decl.type = phase.value("type", "");
           decl.name = phase.value("name", "");
           decl.size = phase.value("size", 0);
+
+          frame.phases.push_back(decl);
         }
       }
 
@@ -49,4 +52,6 @@ void JsonManager::readJson() {
   } catch (const json::exception& error) {
     std::cerr << "JSON error: " << error.what() << std::endl;
   }
+
+  return true;
 }

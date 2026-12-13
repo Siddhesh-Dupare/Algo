@@ -24,7 +24,6 @@ private:
 
 public:
   bool loadJson();
-  void readJson();
 
   std::string_view getJsonPath() const { return configPath; }
   const std::vector<Frame>& getSteps() const { return steps_; }
