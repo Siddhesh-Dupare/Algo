@@ -6,14 +6,6 @@ App::~App() { destroy(); }
 
 void App::init() {
 
-    read.readJson();
-
-    const std::vector<json> steps = read.getSteps();
-    if (steps.empty()) SDL_Log("steps are empty");
-
-    for (const auto& step : steps)
-      square.resize(step.at("arraySize"));
-
   if (!SDL_Init(SDL_INIT_VIDEO)) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize SDL %s", SDL_GetError());
     running = false;
@@ -62,8 +54,6 @@ void App::handleEvents() {
 void App::render() {
   SDL_SetRenderDrawColor(m_renderer, 30, 30, 30, SDL_ALPHA_OPAQUE);
   SDL_RenderClear(m_renderer);
-
-  square.createSquares(m_renderer, 200, 200, 100, 100, 10);
 
   SDL_RenderPresent(m_renderer);
 }

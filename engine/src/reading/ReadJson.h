@@ -6,8 +6,9 @@
 #include <string_view>
 #include <string>
 #include <vector>
+#include "../schema/Schema.h"
 
-using json = nlohmann::json;
+using json = nlohmann::ordered_json;
 
 class ReadJson {
 private:
@@ -17,11 +18,11 @@ private:
   static constexpr std::string_view configPath = "src/reading/config.json";
 #endif
 
-  std::vector<json> steps_;
+  std::vector<Frame> steps_;
 
 public:
   void readJson();
 
   std::string_view getJsonPath() const { return configPath; }
-  const std::vector<json> getSteps() const { return steps_; }
+  const std::vector<Frame>& getSteps() const { return steps_; }
 };

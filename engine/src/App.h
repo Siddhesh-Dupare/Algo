@@ -14,8 +14,6 @@ private:
 
   void destroy();
 
-  ReadJson read;
-  Square square;
 public:
   App();
   ~App();
