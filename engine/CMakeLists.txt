@@ -34,7 +34,7 @@ FetchContent_MakeAvailable(Catch2)
 add_executable(game
   main.cpp
   src/App.cpp
-  src/reading/ReadJson.cpp
+  src/reading/JsonManager.cpp
   src/objects/square/Square.cpp
 )
 
@@ -50,7 +50,6 @@ target_compile_definitions(game PRIVATE
 # Testing framework
 add_executable(test
   tests/test.cpp
-  src/reading/ReadJson.cpp
 )
 target_link_libraries(test PRIVATE
   Catch2::Catch2WithMain

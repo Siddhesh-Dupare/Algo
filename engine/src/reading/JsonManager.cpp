@@ -1,14 +1,17 @@
-#include "ReadJson.h"
+#include "JsonManager.h"
 
-void ReadJson::readJson() {
-
-  std::ifstream file { std::string(configPath) };
+bool JsonManager::loadJson() {
+  file.open(std::string(configPath));
 
   if (!file.is_open()) {
     std::cerr << "Failed to open the json file: " << configPath << std::endl;
-    return;
+    return false;
   }
 
+  return true;
+}
+
+void JsonManager::readJson() {
   try {
     json data = json::parse(file);
 

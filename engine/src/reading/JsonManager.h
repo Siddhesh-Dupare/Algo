@@ -10,7 +10,7 @@
 
 using json = nlohmann::ordered_json;
 
-class ReadJson {
+class JsonManager {
 private:
 #ifdef CONFIG_PATH 
   static constexpr std::string_view configPath = CONFIG_PATH;
@@ -18,9 +18,12 @@ private:
   static constexpr std::string_view configPath = "src/reading/config.json";
 #endif
 
+  std::ifstream file;
+
   std::vector<Frame> steps_;
 
 public:
+  bool loadJson();
   void readJson();
 
   std::string_view getJsonPath() const { return configPath; }

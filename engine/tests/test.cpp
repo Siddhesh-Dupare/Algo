@@ -1,9 +1,9 @@
 #include <catch2/catch_test_macros.hpp>
-#include "../src/reading/ReadJson.h"
+#include "../src/reading/JsonManager.h"
 #include <string_view>
 
 TEST_CASE("Testing the config json file", "[ReadJson]") {
-  ReadJson read;
+  JsonManager read;
 
   SECTION ("failed to get the correct file path of the json file") {
     std::string_view TEMP_PATH = "src/reading/config.json";

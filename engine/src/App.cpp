@@ -34,6 +34,12 @@ void App::init() {
     return;
   }
 
+  if (!jsonManager.loadJson()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load json file %s", SDL_GetError());
+    running = false;
+    return;
+  }
+
 }
 
 void App::handleEvents() {

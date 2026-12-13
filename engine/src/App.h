@@ -3,7 +3,7 @@
 #include <SDL3/SDL.h>
 #include "./config.h"
 #include "./objects/square/Square.h"
-#include "./reading/ReadJson.h"
+#include "./reading/JsonManager.h"
 
 class App {
 private:
@@ -13,6 +13,8 @@ private:
   bool running;
 
   void destroy();
+
+  JsonManager jsonManager;
 
 public:
   App();
