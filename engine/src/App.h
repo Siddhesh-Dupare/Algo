@@ -5,6 +5,8 @@
 #include "./objects/square/Square.h"
 #include "./reading/JsonManager.h"
 #include "./schema/Schema.h"
+#include <iostream>
+#include <cstddef>
 
 class App {
 private:
@@ -15,6 +17,17 @@ private:
   void destroy();
 
   JsonManager jsonManager;
+
+  // sequence rendering
+  std::size_t currentFrame = 0;
+  bool playing = false;
+
+  double frameTimer = 0.0;
+  static constexpr double FRAME_SECONDS = 1.5;
+
+  void drawFrame(const Frame& frame);
+
+  Square square;
 
 public:
   App();
