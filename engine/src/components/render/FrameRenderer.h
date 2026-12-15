@@ -1,8 +1,8 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include "./schema/Schema.h"
-#include "./objects/square/Square.h"
+#include "../schema/Schema.h"
+#include "../objects/square/Square.h"
 
 class FrameRenderer {
 public:

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "./schema/Schema.h"
+#include "../schema/Schema.h"
 #include <vector>
 #include <memory>
 

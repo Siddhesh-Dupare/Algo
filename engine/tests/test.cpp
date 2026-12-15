@@ -1,5 +1,5 @@
 #include <catch2/catch_test_macros.hpp>
-#include "../src/reading/JsonManager.h"
+#include "../src/components/json/JsonManager.h"
 #include <string_view>
 
 TEST_CASE("Testing the config json file", "[ReadJson]") {

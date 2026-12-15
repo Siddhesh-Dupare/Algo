@@ -2,9 +2,9 @@
 
 #include <SDL3/SDL.h>
 #include "./config.h"
-#include "./reading/JsonManager.h"
-#include "./Playback.h"
-#include "./FrameRenderer.h"
+#include "./components/json/JsonManager.h"
+#include "./components/render/Playback.h"
+#include "./components/render/FrameRenderer.h"
 #include <iostream>
 #include <cstddef>
 

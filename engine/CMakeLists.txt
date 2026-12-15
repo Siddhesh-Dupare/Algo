@@ -34,10 +34,10 @@ FetchContent_MakeAvailable(Catch2)
 add_executable(game
   main.cpp
   src/App.cpp
-  src/Playback.cpp
-  src/FrameRenderer.cpp
-  src/reading/JsonManager.cpp
-  src/objects/square/Square.cpp
+  src/components/render/Playback.cpp
+  src/components/render/FrameRenderer.cpp
+  src/components/json/JsonManager.cpp
+  src/components/objects/square/Square.cpp
 )
 
 target_link_libraries(game PRIVATE
@@ -46,7 +46,7 @@ target_link_libraries(game PRIVATE
 )
 
 target_compile_definitions(game PRIVATE
-  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/reading/config.json"
+  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
 )
 
 # Testing framework
