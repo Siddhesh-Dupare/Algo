@@ -18,6 +18,13 @@ void Playback::previous() {
     --current_;
 }
 
+std::string Playback::previousExitTransition() const {
+  if (!steps_ || current_ == 0 || steps_->empty()) return "";
+  const Frame& prev = (*steps_)[std::min(current_ - 1, steps_->size() - 1)];
+  if (prev.phases.empty()) return "";
+  return std::visit([](const auto& p) { return p.transition.exit; }, prev.phases.back());
+}
+
 const Frame* Playback::current() const {
   return (steps_ && !steps_->empty())
     ? &(*steps_)[std::min(current_, steps_->size() - 1)]

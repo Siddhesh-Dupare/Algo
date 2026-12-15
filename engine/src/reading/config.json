@@ -1,17 +1,212 @@
 {
   "frame_1": {
     "initialization": {
-      "type": "Array",
-      "name": "array",
-      "value": "[1, 2, 3, 4, 5]",
-      "size": 5
+      "type": "Array[int]",
+      "name": "arr",
+      "value": "[10, 50, 30, 70, 80, 20, 90, 40]",
+      "size": 8,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "row",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": null
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 600
+      }
     }
   },
   "frame_2": {
-    "declaration": {
+    "initialization": {
       "type": "int",
-      "name": "fruits",
-      "size": 7
+      "name": "target",
+      "value": "30",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "slideDownFadeIn",
+        "exit": "stay",
+        "durationMs": 600
+      }
+    }
+  },
+  "frame_3": {
+    "initialization": {
+      "type": "int",
+      "name": "i",
+      "value": "0",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "slideDownFadeIn",
+        "exit": "stay",
+        "durationMs": 600
+      }
+    }
+  },
+  "frame_4": {
+    "comparison": {
+      "type": "int",
+      "name": "arr[i]",
+      "value": "10",
+      "index": 0,
+      "target": 30,
+      "result": false,
+      "message": "arr[0] = 10 != 30",
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "moveHighlightRight",
+        "durationMs": 500
+      }
+    }
+  },
+  "frame_5": {
+    "update": {
+      "type": "int",
+      "name": "i",
+      "value": "1",
+      "indexChange": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 300
+      }
+    }
+  },
+  "frame_6": {
+    "comparison": {
+      "type": "int",
+      "name": "arr[i]",
+      "value": "50",
+      "index": 1,
+      "target": 30,
+      "result": false,
+      "message": "arr[1] = 50 != 30",
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 1,
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "moveHighlightRight",
+        "durationMs": 500
+      }
+    }
+  },
+  "frame_7": {
+    "update": {
+      "type": "int",
+      "name": "i",
+      "value": "2",
+      "indexChange": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 300
+      }
+    }
+  },
+  "frame_8": {
+    "comparison": {
+      "type": "int",
+      "name": "arr[i]",
+      "value": "30",
+      "index": 2,
+      "target": 30,
+      "result": true,
+      "message": "arr[2] = 30 == 30, found!",
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 2,
+        "highlightColor": "green",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightFound",
+        "exit": "stay",
+        "durationMs": 600
+      }
+    }
+  },
+  "frame_9": {
+    "result": {
+      "type": "int",
+      "name": "result",
+      "value": "2",
+      "index": 2,
+      "message": "Element found at index: 2",
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "popIn",
+        "exit": "stay",
+        "durationMs": 600
+      }
     }
   }
 }

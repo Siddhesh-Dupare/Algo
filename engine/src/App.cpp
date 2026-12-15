@@ -67,6 +67,24 @@ void App::handleEvents() {
         running_ = false;
         break;
 
+      case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        // Dragging anywhere pans the stacked content (left or middle mouse).
+        if ((event.button.button == SDL_BUTTON_LEFT ||
+             event.button.button == SDL_BUTTON_MIDDLE) && frameRenderer_)
+          dragging_ = true;
+        break;
+
+      case SDL_EVENT_MOUSE_BUTTON_UP:
+        if (event.button.button == SDL_BUTTON_LEFT ||
+            event.button.button == SDL_BUTTON_MIDDLE)
+          dragging_ = false;
+        break;
+
+      case SDL_EVENT_MOUSE_MOTION:
+        if (dragging_ && frameRenderer_)
+          frameRenderer_->panBy(event.motion.xrel, event.motion.yrel);
+        break;
+
       case SDL_EVENT_KEY_DOWN:
         if (event.key.key == SDLK_ESCAPE) {
           running_ = false;
@@ -81,6 +99,7 @@ void App::handleEvents() {
             playback_->previous();
           } else if (event.key.key == SDLK_R) {
             playback_->restart();
+            if (frameRenderer_) frameRenderer_->resetPan();
           }
         }
         break;
@@ -96,9 +115,17 @@ void App::render() {
   SDL_RenderClear(renderer_);
 
   if (playback_ && frameRenderer_) {
-    if (const Frame* current = playback_->current()) {
-      frameRenderer_->draw(*current);
-    }
+    const auto& all = playback_->steps();
+    const std::size_t n = std::min(playback_->currentIndex() + 1, all.size());
+    std::vector<Frame> history(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(n));
+    int w = 0, h = 0;
+    SDL_GetWindowSize(window_, &w, &h);
+    const float windowWidth = w > 0 ? static_cast<float>(w) : 800.0f;
+    const float windowHeight = h > 0 ? static_cast<float>(h) : 600.0f;
+    frameRenderer_->drawHistory(history,
+                                static_cast<double>(playback_->frameElapsedMs()) / 1000.0,
+                                windowWidth,
+                                windowHeight);
   }
 
   SDL_RenderPresent(renderer_);

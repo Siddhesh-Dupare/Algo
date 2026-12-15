@@ -33,4 +33,8 @@ private:
   JsonManager jsonManager_;
   std::unique_ptr<Playback> playback_;
   std::unique_ptr<FrameRenderer> frameRenderer_;
+
+  // Mouse-drag panning of the stack viewport. `dragging_` is true while a
+  // drag button is held; motion deltas are forwarded to the renderer.
+  bool dragging_{false};
 };
