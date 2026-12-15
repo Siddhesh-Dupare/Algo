@@ -1,43 +1,50 @@
 #include "Text.h"
 
-Text::Text() {
-  font = TTF_OpenFont(getFontPath().c_str(), 24);
+#include <cmath>
 
+Text::Text(const std::string& fontPath, int pointSize) {
+  font = TTF_OpenFont(fontPath.c_str(), pointSize);
   if (!font) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load the font %s", SDL_GetError());
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Failed to load font '%s': %s",
+                 fontPath.c_str(), SDL_GetError());
   }
 }
 
 Text::~Text() {
-  TTF_CloseFont(font);
+  if (font) TTF_CloseFont(font);
 }
 
-std::string Text::getFontPath() const {
-#ifdef FONT_DIR 
-  return std::string(FONT_DIR) + "/SourceCodePro-Medium.ttf";
-#else 
-  return "assets/font/SourceCodePro-Medium.ttf";
-#endif
-}
+SDL_Texture* Text::renderText(SDL_Renderer* renderer,
+                              const char* text,
+                              const SDL_FRect& bounds) const {
+  if (!font || !renderer || !text || !*text) return nullptr;
 
-SDL_Texture* Text::renderText(SDL_Renderer* renderer, const char* text) {
-  if (font || renderer || text) return nullptr;
+  const SDL_Color textColor{255, 255, 255, 255};
 
-  SDL_Color textColor { 255, 255, 255, 255 };
-
-  SDL_Surface* textSurface = TTF_RenderText_Blended(font, text, 0, textColor);
-  if (!textSurface) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load surface for text %s", SDL_GetError());
+  // SDL3: TTF_RenderText_Blended(font, text, wrapLength, color)
+  SDL_Surface* surface = TTF_RenderText_Blended(font, text, 0, textColor);
+  if (!surface) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to render text '%s': %s", text, SDL_GetError());
     return nullptr;
   }
 
-  SDL_Texture* textTexture = SDL_CreateTextureFromSurface(renderer, textSurface);
-  SDL_DestroySurface(textSurface);
+  SDL_Texture* texture = SDL_CreateTextureFromSurface(renderer, surface);
+  const float textW = static_cast<float>(surface->w);
+  const float textH = static_cast<float>(surface->h);
+  SDL_DestroySurface(surface);
 
-  if (!textTexture) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load texture for text %s", SDL_GetError());
+  if (!texture) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create text texture: %s", SDL_GetError());
     return nullptr;
   }
 
-  return textTexture;
+  // Center the text inside the bounds.
+  SDL_FRect dst{
+      bounds.x + std::floor((bounds.w - textW) * 0.5f),
+      bounds.y + std::floor((bounds.h - textH) * 0.5f),
+      textW, textH};
+
+  SDL_RenderTexture(renderer, texture, nullptr, &dst);
+  return texture; // caller destroys
 }

@@ -6,15 +6,20 @@
 
 class Text {
 public:
-  explicit Text();
+  explicit Text(const std::string& fontPath, int pointSize = 24);
   ~Text();
 
   Text(const Text&) = delete;
-  Text& operator=(Text&& other) = delete;
+  Text& operator=(const Text&) = delete;
+  Text(Text&&) = delete;
+  Text& operator=(Text&&) = delete;
 
-  std::string getFontPath() const;
-  SDL_Texture* renderText(SDL_Renderer* renderer, const char* text);
+  bool isLoaded() const { return font != nullptr; }
+
+  // Renders `text` centered in `bounds` (caller owns the returned texture).
+  // Returns nullptr on failure.
+  SDL_Texture* renderText(SDL_Renderer* renderer, const char* text, const SDL_FRect& bounds) const;
 
 private:
-  TTF_Font* font {nullptr};
+  TTF_Font* font{nullptr};
 };

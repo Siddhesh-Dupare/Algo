@@ -1,5 +1,8 @@
 #include "JsonManager.h"
 
+#include <algorithm> // std::sort
+#include <utility>   // std::move
+
 bool JsonManager::loadJson() {
   file.open(std::string(configPath));
 
@@ -16,6 +19,21 @@ bool JsonManager::loadJson() {
     std::vector<std::string> keys;
     for (const auto& [key, value] : data.items())
       keys.push_back(key);
+
+    // Playback order: frame_1, frame_2, ..., frame_10 (not alphabetical).
+    auto frameNumber = [](const std::string& key) {
+      const auto pos = key.rfind('_');
+      if (pos == std::string::npos) return 0;
+      try {
+        return std::stoi(key.substr(pos + 1));
+      } catch (...) {
+        return 0;
+      }
+    };
+    std::sort(keys.begin(), keys.end(),
+              [&](const std::string& a, const std::string& b) {
+                return frameNumber(a) < frameNumber(b);
+              });
 
     for (const std::string& frameKey : keys) {
       Frame frame;

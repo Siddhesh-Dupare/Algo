@@ -1,5 +1,7 @@
 #include "Playback.h"
 
+#include <algorithm> // std::min
+
 void Playback::restart() {
   playing_ = true;
   current_ = 0;

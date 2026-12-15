@@ -1,26 +1,25 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include <SDL3_ttf/SDL_ttf.h>
-#include <SDL3_image/SDL_image.h>
-#include <vector>
 #include <cstddef>
-#include <string>
-#include "../../components/text/Text.h"
+#include <vector>
 
 class Square {
 public:
   Square() = default;
   explicit Square(int times);
-  ~Square();
 
   void resize(int times) {
-    rects.resize(static_cast<std::size_t>(times));
+    rects_.resize(times > 0 ? static_cast<std::size_t>(times) : 0);
   }
-  void createSquares(SDL_Renderer* m_renderer, float x, float y, float w, float h, std::size_t gap);
-  bool loadTexture(SDL_Renderer* renderer, const std::string& path);
-private:
-  std::vector<SDL_FRect> rects;
 
-  SDL_Texture* texture { nullptr };
+  // Lays out and draws `rects().size()` squares starting at (x, y).
+  // Callers draw text per square using rects() afterwards.
+  void createSquares(SDL_Renderer* renderer, float x, float y, float w, float h,
+                     std::size_t gap);
+
+  const std::vector<SDL_FRect>& rects() const { return rects_; }
+
+private:
+  std::vector<SDL_FRect> rects_;
 };
