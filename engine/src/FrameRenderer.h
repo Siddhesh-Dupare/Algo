@@ -7,6 +7,7 @@
 class FrameRenderer {
 public:
   explicit FrameRenderer(SDL_Renderer* renderer) : m_renderer{renderer} {}
+  ~FrameRenderer() = default;
   void draw(const Frame& frame);
 
 private:

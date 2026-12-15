@@ -1,6 +1,7 @@
 #pragma once
 
 #include <SDL3/SDL.h>
+#include <SDL3_ttf/SDL_ttf.h>
 #include "./config.h"
 #include "./reading/JsonManager.h"
 #include "./Playback.h"

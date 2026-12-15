@@ -10,9 +10,5 @@ void FrameRenderer::draw(const Frame& frame) {
       square.resize(decl->size);
       square.createSquares(m_renderer, 100, 200, 100, 100, 10);
     }
-    else {
-      square.resize(0);
-      square.createSquares(m_renderer, 0, 0, 0, 0, 0);
-    }
   }
 }

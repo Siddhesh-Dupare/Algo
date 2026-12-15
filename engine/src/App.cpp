@@ -12,6 +12,12 @@ void App::init() {
     return;
   }
 
+  if (!TTF_Init()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize TTF %s", SDL_GetError());
+    running = false;
+    return;
+  }
+
   m_window = SDL_CreateWindow("Engine", config::m_width, config::m_height, SDL_WINDOW_RESIZABLE);
 
   if (!m_window) {
@@ -27,6 +33,8 @@ void App::init() {
     running = false;
     return;
   }
+
+  square.loadTexture(m_renderer, std::string(ASSET_DIR) + "/images/Square.png");
 
   if (!SDL_SetRenderVSync(m_renderer, 1)) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to set vsync %s", SDL_GetError());
@@ -92,5 +100,6 @@ void App::destroy() {
     m_renderer = nullptr;
   }
 
+  TTF_Quit();
   SDL_Quit();
 }
