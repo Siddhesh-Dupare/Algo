@@ -21,7 +21,7 @@ export default function HeaderNavigation() {
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
-            render={<Link href="/">Playground</Link>}
+            render={<Link href="/playground">Playground</Link>}
           />
         </NavigationMenuItem>
       </NavigationMenuList>
