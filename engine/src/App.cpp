@@ -1,96 +1,153 @@
 #include "App.h"
 
-App::App() : m_window{nullptr}, m_renderer{nullptr}, running{true} {}
+#include "FrameRenderer.h"
+#include "config.h"
 
-App::~App() { destroy(); }
+#include <SDL3_ttf/SDL_ttf.h>
+#include <iostream>
+
+App::App() = default;
+
+App::~App() {
+  destroy();
+}
 
 void App::init() {
-
   if (!SDL_Init(SDL_INIT_VIDEO)) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize SDL %s", SDL_GetError());
-    running = false;
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize SDL: %s", SDL_GetError());
+    running_ = false;
     return;
   }
 
-  m_window = SDL_CreateWindow("Engine", config::m_width, config::m_height, SDL_WINDOW_RESIZABLE);
-
-  if (!m_window) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create window %s", SDL_GetError());
-    running = false;
+  if (!TTF_Init()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize SDL_ttf: %s", SDL_GetError());
+    running_ = false;
     return;
   }
 
-  m_renderer = SDL_CreateRenderer(m_window, NULL);
-
-  if (!m_renderer) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create renderer %s", SDL_GetError());
-    running = false;
+  window_ = SDL_CreateWindow("Engine", config::m_width, config::m_height,
+                             SDL_WINDOW_RESIZABLE);
+  if (!window_) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create window: %s", SDL_GetError());
+    running_ = false;
     return;
   }
 
-  if (!SDL_SetRenderVSync(m_renderer, 1)) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to set vsync %s", SDL_GetError());
-    running = false;
+  renderer_ = SDL_CreateRenderer(window_, nullptr);
+  if (!renderer_) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create renderer: %s", SDL_GetError());
+    running_ = false;
     return;
   }
 
-  if (!jsonManager.loadJson()) {
-    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load json file %s", SDL_GetError());
-    running = false;
+  SDL_SetRenderVSync(renderer_, 1);
+
+  if (!jsonManager_.loadJson()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load JSON (see log above)");
+    running_ = false;
     return;
   }
 
-  const auto& steps = jsonManager.getSteps();
+  if (jsonManager_.getSteps().empty()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "No frames found in %s", jsonManager_.getJsonPath().data());
+    running_ = false;
+    return;
+  }
 
-  playback = std::make_unique<Playback>(steps);
-  playback->play();
-  frameRenderer = std::make_unique<FrameRenderer>(m_renderer);
-
+  playback_ = std::make_unique<Playback>(jsonManager_.getSteps());
+  playback_->play();
+  frameRenderer_ = std::make_unique<FrameRenderer>(renderer_);
 }
 
 void App::handleEvents() {
   SDL_Event event;
   while (SDL_PollEvent(&event)) {
-    if (event.type == SDL_EVENT_QUIT)
-      running = false;
+    switch (event.type) {
+      case SDL_EVENT_QUIT:
+        running_ = false;
+        break;
 
-    if (event.type == SDL_EVENT_KEY_DOWN) {
-      if (event.key.key == SDLK_ESCAPE)
-        running = false;
+      case SDL_EVENT_MOUSE_BUTTON_DOWN:
+        // Dragging anywhere pans the stacked content (left or middle mouse).
+        if ((event.button.button == SDL_BUTTON_LEFT ||
+             event.button.button == SDL_BUTTON_MIDDLE) && frameRenderer_)
+          dragging_ = true;
+        break;
 
-      SDL_Log("Key Press %s", SDL_GetKeyName(event.key.key));
+      case SDL_EVENT_MOUSE_BUTTON_UP:
+        if (event.button.button == SDL_BUTTON_LEFT ||
+            event.button.button == SDL_BUTTON_MIDDLE)
+          dragging_ = false;
+        break;
+
+      case SDL_EVENT_MOUSE_MOTION:
+        if (dragging_ && frameRenderer_)
+          frameRenderer_->panBy(event.motion.xrel, event.motion.yrel);
+        break;
+
+      case SDL_EVENT_KEY_DOWN:
+        if (event.key.key == SDLK_ESCAPE) {
+          running_ = false;
+        } else if (playback_) {
+          if (event.key.key == SDLK_SPACE) {
+            playback_->toggle();
+          } else if (event.key.key == SDLK_RIGHT) {
+            playback_->pause();
+            playback_->next();
+          } else if (event.key.key == SDLK_LEFT) {
+            playback_->pause();
+            playback_->previous();
+          } else if (event.key.key == SDLK_R) {
+            playback_->restart();
+            if (frameRenderer_) frameRenderer_->resetPan();
+          }
+        }
+        break;
+
+      default:
+        break;
     }
   }
 }
 
 void App::render() {
-  SDL_SetRenderDrawColor(m_renderer, 30, 30, 30, SDL_ALPHA_OPAQUE);
-  SDL_RenderClear(m_renderer);
+  SDL_SetRenderDrawColor(renderer_, 30, 30, 30, SDL_ALPHA_OPAQUE);
+  SDL_RenderClear(renderer_);
 
-  if (playback && frameRenderer) {
-    const Frame* current = playback->current();
-    if (current)
-      frameRenderer->draw(*current);
+  if (playback_ && frameRenderer_) {
+    const auto& all = playback_->steps();
+    const std::size_t n = std::min(playback_->currentIndex() + 1, all.size());
+    std::vector<Frame> history(all.begin(), all.begin() + static_cast<std::ptrdiff_t>(n));
+    int w = 0, h = 0;
+    SDL_GetWindowSize(window_, &w, &h);
+    const float windowWidth = w > 0 ? static_cast<float>(w) : 800.0f;
+    const float windowHeight = h > 0 ? static_cast<float>(h) : 600.0f;
+    frameRenderer_->drawHistory(history,
+                                static_cast<double>(playback_->frameElapsedMs()) / 1000.0,
+                                windowWidth,
+                                windowHeight);
   }
 
-  SDL_RenderPresent(m_renderer);
+  SDL_RenderPresent(renderer_);
 }
 
-void App::update(double FIXED_DT) {
-  if (playback)
-    playback->update(FIXED_DT);
+void App::update(double fixedDt) {
+  if (playback_) playback_->update(fixedDt);
 }
 
 void App::destroy() {
-  if (m_window) {
-    SDL_DestroyWindow(m_window);
-    m_window = nullptr;
+  frameRenderer_.reset(); // destroys Text (font) before the renderer
+  playback_.reset();
+
+  if (renderer_) {
+    SDL_DestroyRenderer(renderer_);
+    renderer_ = nullptr;
+  }
+  if (window_) {
+    SDL_DestroyWindow(window_);
+    window_ = nullptr;
   }
 
-  if (m_renderer) {
-    SDL_DestroyRenderer(m_renderer);
-    m_renderer = nullptr;
-  }
-
+  TTF_Quit();
   SDL_Quit();
 }

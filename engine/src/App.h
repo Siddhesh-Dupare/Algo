@@ -1,34 +1,40 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include "./config.h"
-#include "./components/json/JsonManager.h"
-#include "./components/render/Playback.h"
-#include "./components/render/FrameRenderer.h"
-#include <iostream>
-#include <cstddef>
+#include "Playback.h"
+#include "reading/JsonManager.h"
+
+#include <memory>
+
+class FrameRenderer;
 
 class App {
-private:
-  SDL_Window* m_window;
-  SDL_Renderer* m_renderer;
-
-  bool running;
-  void destroy();
-
-  JsonManager jsonManager;
-
-  std::unique_ptr<Playback> playback;
-  std::unique_ptr<FrameRenderer> frameRenderer;
-
 public:
   App();
   ~App();
 
-  bool isRunning() { return running; }
+  App(const App&) = delete;
+  App& operator=(const App&) = delete;
+
+  bool isRunning() const { return running_; }
 
   void init();
   void handleEvents();
   void render();
-  void update(double FIXED_DT);
+  void update(double fixedDt);
+
+private:
+  void destroy();
+
+  SDL_Window* window_{nullptr};
+  SDL_Renderer* renderer_{nullptr};
+  bool running_{true};
+
+  JsonManager jsonManager_;
+  std::unique_ptr<Playback> playback_;
+  std::unique_ptr<FrameRenderer> frameRenderer_;
+
+  // Mouse-drag panning of the stack viewport. `dragging_` is true while a
+  // drag button is held; motion deltas are forwarded to the renderer.
+  bool dragging_{false};
 };
