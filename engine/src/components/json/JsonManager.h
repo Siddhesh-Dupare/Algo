@@ -12,10 +12,10 @@ using json = nlohmann::ordered_json;
 
 class JsonManager {
 private:
-#ifdef CONFIG_PATH 
+#ifdef CONFIG_PATH
   static constexpr std::string_view configPath = CONFIG_PATH;
-#else 
-  static constexpr std::string_view configPath = "src/reading/config.json";
+#else
+  static constexpr std::string_view configPath = "src/components/json/config.json";
 #endif
 
   std::ifstream file;

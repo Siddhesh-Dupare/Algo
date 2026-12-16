@@ -1,8 +1,8 @@
 #pragma once
 
 #include <SDL3/SDL.h>
-#include "Playback.h"
-#include "reading/JsonManager.h"
+#include "./components/render/Playback.h"
+#include "./components/json/JsonManager.h"
 
 #include <memory>
 

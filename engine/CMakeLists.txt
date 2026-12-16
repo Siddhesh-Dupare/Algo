@@ -42,10 +42,10 @@ FetchContent_MakeAvailable(SDL3 SDL3_ttf json Catch2)
 add_executable(game
   main.cpp
   src/App.cpp
-  src/Playback.cpp
-  src/FrameRenderer.cpp
-  src/reading/JsonManager.cpp
-  src/objects/square/Square.cpp
+  src/components/render/Playback.cpp
+  src/components/render/FrameRenderer.cpp
+  src/components/json/JsonManager.cpp
+  src/components/objects/square/Square.cpp
   src/components/text/Text.cpp
 )
 
@@ -57,22 +57,32 @@ target_link_libraries(game PRIVATE
 
 # Absolute paths baked in at build time so the game works from any directory.
 target_compile_definitions(game PRIVATE
-  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/reading/config.json"
+  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
   FONT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts"
 )
 
 # Copy assets next to the executable at every configure (fonts etc.).
 file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION "${CMAKE_BINARY_DIR}")
 
+# Copy config.json next to the executable so runtime can find it.
+add_custom_command(TARGET game POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E make_directory
+      "$<TARGET_FILE_DIR:game>/src/components/json"
+  COMMAND ${CMAKE_COMMAND} -E copy
+      "${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
+      "$<TARGET_FILE_DIR:game>/src/components/json/config.json"
+  COMMENT "Copying config.json to build output directory"
+)
+
 # Testing framework
 add_executable(test
   tests/test.cpp
-  src/reading/JsonManager.cpp
+  src/components/json/JsonManager.cpp
 )
 target_link_libraries(test PRIVATE
   Catch2::Catch2WithMain
   nlohmann_json::nlohmann_json
 )
 target_compile_definitions(test PRIVATE
-  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/reading/config.json"
+  CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
 )

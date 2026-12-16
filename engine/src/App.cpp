@@ -1,7 +1,7 @@
 #include "App.h"
 
-#include "FrameRenderer.h"
-#include "config.h"
+#include "./components/render/FrameRenderer.h"
+#include "./config.h"
 
 #include <SDL3_ttf/SDL_ttf.h>
 #include <iostream>

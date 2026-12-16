@@ -3,9 +3,9 @@
 #include <SDL3/SDL.h>
 #include <string>
 #include <vector>
-#include "schema/Schema.h"
-#include "components/text/Text.h"
-#include "objects/square/Square.h"
+#include "../schema/Schema.h"
+#include "../text/Text.h"
+#include "../objects/square/Square.h"
 
 class FrameRenderer {
 public:
