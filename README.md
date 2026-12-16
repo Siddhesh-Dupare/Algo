@@ -50,14 +50,30 @@ npm run dev
 ### Prerequisites
 - Emscripten SDK (with `emcmake` and `emcc` available on `PATH`)
 - Node.js and npm
+- Python 3 and a Groq API key
 
 ### Build and run
-From the `web` directory, build the SDL3 engine for the browser and start the web app:
+Configure the generator key in `generator/.env`:
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+In the first terminal, install and start the generator API:
 ```bash
+cd generator
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal, build the SDL3 engine and start the web app:
+```bash
+cd web
 npm run build:engine
 npm run dev
 ```
-The build puts the generated WebAssembly files under `web/public/engine`, where the playground loads the SDL3 canvas in its right panel.
+The playground sends uploaded source files to the generator API. Its validated animation JSON is sent to the SDL3 WebAssembly engine in the right panel.
 </details>
 
 <details id="backend-setup">

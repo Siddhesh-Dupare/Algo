@@ -1,5 +1,5 @@
 from typing import Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 # --- RenderInfo for each action type ---
@@ -123,8 +123,7 @@ class AnimationSchema(BaseModel):
     frames: dict[str, Frame] = Field(default_factory=dict)
 
     # Allow extra fields for flexibility (frame_1, frame_2, ...)
-    class Config:
-        extra = "allow"
+    model_config = ConfigDict(extra="allow")
 
     def __getitem__(self, key: str) -> Frame:
         return self.frames[key]
@@ -156,8 +155,14 @@ def validate_animation_json(data: dict) -> AnimationSchema:
     frames = {}
     for k, v in data.items():
         if k.startswith("frame_"):
-            frames[k] = Frame(**v)
+            if not isinstance(v, dict):
+                raise ValueError(f"{k} must contain a frame object")
+            frames[k] = Frame.model_validate(v)
         else:
             # Ignore or handle unexpected top-level keys
             pass
+
+    if not frames:
+        raise ValueError("Animation JSON must contain at least one frame")
+
     return AnimationSchema(frames=frames)

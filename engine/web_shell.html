@@ -25,6 +25,30 @@
   </head>
   <body>
     <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+    <script>
+      window.addEventListener("message", (event) => {
+        if (
+          event.origin !== window.location.origin ||
+          event.source !== window.parent ||
+          !event.data ||
+          event.data.type !== "load-animation" ||
+          typeof event.data.json !== "string"
+        ) {
+          return;
+        }
+
+        const loaded = Module.ccall(
+          "load_animation_json",
+          "number",
+          ["string"],
+          [event.data.json],
+        );
+        window.parent.postMessage(
+          { type: loaded ? "animation-loaded" : "animation-error" },
+          event.origin,
+        );
+      });
+    </script>
     {{{ SCRIPT }}}
   </body>
 </html>

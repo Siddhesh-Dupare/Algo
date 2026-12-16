@@ -42,6 +42,7 @@ void App::init() {
 
   SDL_SetRenderVSync(renderer_, 1);
 
+#ifndef __EMSCRIPTEN__
   if (!jsonManager_.loadJson()) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to load JSON (see log above)");
     running_ = false;
@@ -56,7 +57,18 @@ void App::init() {
 
   playback_ = std::make_unique<Playback>(jsonManager_.getSteps());
   playback_->play();
+#endif
   frameRenderer_ = std::make_unique<FrameRenderer>(renderer_);
+}
+
+bool App::loadAnimationJson(std::string_view contents) {
+  if (!jsonManager_.loadJsonFromString(contents)) return false;
+  if (jsonManager_.getSteps().empty()) return false;
+
+  playback_ = std::make_unique<Playback>(jsonManager_.getSteps());
+  playback_->play();
+  if (frameRenderer_) frameRenderer_->resetPan();
+  return true;
 }
 
 void App::handleEvents() {

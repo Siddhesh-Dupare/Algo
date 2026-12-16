@@ -89,8 +89,8 @@ if(EMSCRIPTEN)
     "-sENVIRONMENT=web"
     "-sFORCE_FILESYSTEM=1"
     "-sEXIT_RUNTIME=0"
+    "-sEXPORTED_RUNTIME_METHODS=ccall"
     "SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/assets@/assets"
-    "SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json@/src/components/json/config.json"
   )
 else()
   # Absolute paths baked in at build time so the game works from any directory.

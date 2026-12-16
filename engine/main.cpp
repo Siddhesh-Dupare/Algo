@@ -8,6 +8,10 @@
 
 namespace {
 
+#ifdef __EMSCRIPTEN__
+App* browserApp = nullptr;
+#endif
+
 struct FrameLoop {
   App* app;
   double accumulator = 0.0;
@@ -43,6 +47,13 @@ void runBrowserFrame(void* userData) {
 
 } // namespace
 
+#ifdef __EMSCRIPTEN__
+extern "C" EMSCRIPTEN_KEEPALIVE int load_animation_json(const char* contents) {
+  if (!browserApp || !contents) return 0;
+  return browserApp->loadAnimationJson(contents) ? 1 : 0;
+}
+#endif
+
 int main(int /*argc*/, char* /*argv*/[]) {
 #ifdef __EMSCRIPTEN__
   static App app;
@@ -53,7 +64,13 @@ int main(int /*argc*/, char* /*argv*/[]) {
   if (!app.isRunning()) return 1;
 
 #ifdef __EMSCRIPTEN__
+  browserApp = &app;
   static FrameLoop loop{&app};
+  EM_ASM({
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: "engine-ready" }, window.location.origin);
+    }
+  });
   emscripten_set_main_loop_arg(runBrowserFrame, &loop, 0, 1);
 #else
   FrameLoop loop{&app};

@@ -1,10 +1,9 @@
 #pragma once
 
-#include <fstream>
 #include <nlohmann/json.hpp>
 #include <iostream>
-#include <string_view>
 #include <string>
+#include <string_view>
 #include <vector>
 #include "../schema/Schema.h"
 
@@ -18,12 +17,12 @@ private:
   static constexpr std::string_view configPath = "src/components/json/config.json";
 #endif
 
-  std::ifstream file;
-
   std::vector<Frame> steps_;
+  bool parseJson(const json& data);
 
 public:
   bool loadJson();
+  bool loadJsonFromString(std::string_view contents);
 
   std::string_view getJsonPath() const { return configPath; }
   const std::vector<Frame>& getSteps() const { return steps_; }

@@ -1,7 +1,13 @@
+import json
+
 from groq import BadRequestError, RateLimitError
+from pydantic import ValidationError
 
 from src.ai.prompt import SYSTEM_PROMPT
 from src.config import client
+from src.schema import validate_animation_json
+
+MAX_COMPLETION_TOKENS = 8192
 
 
 def generate_response(user_input: str) -> str:
@@ -16,14 +22,12 @@ def generate_response(user_input: str) -> str:
                 },
             ],
             temperature=0.6,
-            max_completion_tokens=2048,
+            max_completion_tokens=MAX_COMPLETION_TOKENS,
             top_p=0.95,
             reasoning_effort="default",
             stream=False,
             stop=None,
         )
-
-        return response.choices[0].message.content or ""
 
     except RateLimitError:
         raise RuntimeError("[Error]: Rate limit exceeded")
@@ -31,3 +35,51 @@ def generate_response(user_input: str) -> str:
         raise RuntimeError(f"[Error]: Bad request {e}")
     except Exception as e:
         raise ValueError(f"[Error]: Exception {e}")
+
+    if not response.choices:
+        raise ValueError("The model returned no completion choices.")
+
+    choice = response.choices[0]
+    if choice.finish_reason == "length":
+        raise ValueError(
+            f"The model response exceeded the {MAX_COMPLETION_TOKENS}-token limit. "
+            "Try a shorter source file."
+        )
+
+    return choice.message.content or ""
+
+
+def generate_animation(source_code: str, filename: str) -> dict:
+    prompt = (
+        f"Analyze the source code in {filename} and create its step-by-step "
+        "algorithm visualization.\n\n"
+        f"Source code:\n{source_code}"
+    )
+    response = generate_response(prompt).strip()
+
+    lines = response.splitlines()
+    if lines and lines[0].strip().startswith("```"):
+        lines = lines[1:]
+    if lines and lines[-1].strip() == "```":
+        lines = lines[:-1]
+
+    try:
+        data = json.loads("\n".join(lines))
+    except json.JSONDecodeError as error:
+        raise ValueError("Generator returned invalid JSON.") from error
+
+    if not isinstance(data, dict):
+        raise ValueError("Generator response must be a JSON object.")
+
+    try:
+        animation = validate_animation_json(data)
+    except (ValidationError, ValueError) as error:
+        raise ValueError("Generator returned animation data that does not match the engine schema.") from error
+
+    if not animation.frames:
+        raise ValueError("Generator returned no animation frames.")
+
+    return {
+        frame_key: frame.model_dump(exclude_none=True)
+        for frame_key, frame in animation.items()
+    }

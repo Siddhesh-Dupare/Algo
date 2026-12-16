@@ -5,6 +5,7 @@
 #include "./components/json/JsonManager.h"
 
 #include <memory>
+#include <string_view>
 
 class FrameRenderer;
 
@@ -19,6 +20,7 @@ public:
   bool isRunning() const { return running_; }
 
   void init();
+  bool loadAnimationJson(std::string_view contents);
   void handleEvents();
   void render();
   void update(double fixedDt);

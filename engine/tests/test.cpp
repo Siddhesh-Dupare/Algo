@@ -11,3 +11,41 @@ TEST_CASE("Testing the config json file", "[ReadJson]") {
     REQUIRE (TEMP_PATH != read.getJsonPath());
   }
 }
+
+TEST_CASE("JsonManager loads generated animation JSON", "[ReadJson]") {
+  JsonManager manager;
+  constexpr std::string_view animation = R"({
+    "frame_1": {
+      "initialization": {
+        "type": "int",
+        "name": "value",
+        "value": "1",
+        "size": 1,
+        "renderInfo": {
+          "objectType": "square",
+          "boxWidth": 90,
+          "boxHeight": 90,
+          "gap": 10
+        },
+        "transition": {
+          "enter": "fadeIn",
+          "exit": "stay",
+          "durationMs": 500
+        }
+      }
+    }
+  })";
+
+  REQUIRE(manager.loadJsonFromString(animation));
+  REQUIRE(manager.getSteps().size() == 1);
+  REQUIRE(manager.getSteps().front().frameKey == "frame_1");
+}
+
+TEST_CASE("JsonManager keeps the prior animation when JSON is invalid", "[ReadJson]") {
+  JsonManager manager;
+  REQUIRE(manager.loadJson());
+  const auto previousFrameCount = manager.getSteps().size();
+
+  REQUIRE_FALSE(manager.loadJsonFromString(R"({"frame_1": {}})"));
+  REQUIRE(manager.getSteps().size() == previousFrameCount);
+}
