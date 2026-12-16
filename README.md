@@ -44,6 +44,22 @@ npm run dev
 ```
 </details>
 
+<details id="webassembly-engine-setup">
+    <summary>WebAssembly visualization engine</summary>
+
+### Prerequisites
+- Emscripten SDK (with `emcmake` and `emcc` available on `PATH`)
+- Node.js and npm
+
+### Build and run
+From the `web` directory, build the SDL3 engine for the browser and start the web app:
+```bash
+npm run build:engine
+npm run dev
+```
+The build puts the generated WebAssembly files under `web/public/engine`, where the playground loads the SDL3 canvas in its right panel.
+</details>
+
 <details id="backend-setup">
     <summary>Backend setup</summary>
 

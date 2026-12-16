@@ -120,3 +120,5 @@ generator/.env.*
 
 # engine
 /new_engine/build
+/engine/build-wasm/
+/web/public/engine/

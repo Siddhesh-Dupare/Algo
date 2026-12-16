@@ -156,7 +156,11 @@ export default function PlaygroundPage() {
       <ResizableHandle withHandle className="bg-primary [&>div]:bg-primary" />
 
       <ResizablePanel defaultSize="60%" minSize="30%">
-        <div className="h-full" />
+        <iframe
+          title="SDL3 algorithm visualization"
+          src="/engine/algolens-engine.html"
+          className="h-full w-full border-0"
+        />
       </ResizablePanel>
     </ResizablePanelGroup>
   );
