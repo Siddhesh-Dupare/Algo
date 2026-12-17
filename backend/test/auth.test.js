@@ -1,0 +1,78 @@
+import * as chai from "chai";
+import chaiHttp, { request } from "chai-http";
+import mongoose from "mongoose";
+import "dotenv/config";
+
+import server from "../src/server.js";
+import User from "../src/model/user.model.js";
+
+chai.use(chaiHttp);
+
+const { expect } = chai;
+
+before(async () => {
+  await mongoose.connect(process.env.MONGODB_URI);
+  await User.init();
+});
+
+after(async () => {
+  await mongoose.disconnect();
+});
+
+describe("signup api", () => {
+  beforeEach(async () => {
+    await User.deleteMany({});
+  });
+
+  it("should return 400 for invalid input", async () => {
+    const response = await request
+      .execute(server)
+      .post("/api/auth/signup")
+      .send({
+        fullName: "sidd",
+        email: "sidd",
+        password: "sidd@123",
+      });
+
+    expect(response).to.have.status(400);
+    expect(response.body.success).to.equal(false);
+    expect(response.body.message).to.equal("validation failed");
+  });
+
+  it("should return 409 for existing email", async () => {
+    await request.execute(server).post("/api/auth/signup").send({
+      fullName: "Anthony Salace",
+      email: "anthony@gmail.com",
+      password: "Anthony@123",
+    });
+
+    const response = await request
+      .execute(server)
+      .post("/api/auth/signup")
+      .send({
+        fullName: "Anthony Salace",
+        email: "anthony@gmail.com",
+        password: "Anthony@123",
+      });
+
+    expect(response).to.have.status(409);
+    expect(response.body.success).to.equal(false);
+    expect(response.body.message).to.equal("Email already exists");
+  });
+
+  it("should create user successfully", async () => {
+    const response = await request
+      .execute(server)
+      .post("/api/auth/signup")
+      .send({
+        fullName: "Anthony Salace",
+        email: "anthony@gmail.com",
+        password: "Anthony@12345",
+      });
+
+    expect(response).to.have.status(200);
+    expect(response.body.success).to.equal(true);
+    expect(response.body.data.fullName).to.equal("Anthony Salace");
+    expect(response.body.data.email).to.equal("anthony@gmail.com");
+  });
+});
