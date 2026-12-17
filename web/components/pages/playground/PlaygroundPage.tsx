@@ -1,14 +1,13 @@
+"use client";
 
- "use client";
-
- import {
-   ChangeEvent,
-   DragEvent,
-   useCallback,
-   useEffect,
-   useRef,
-   useState,
- } from "react";
+import {
+  ChangeEvent,
+  DragEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { FileCode2, Upload, X } from "lucide-react";
 
 import {
@@ -125,9 +124,13 @@ export default function PlaygroundPage() {
       const result: unknown = await response.json();
 
       if (!response.ok) {
-        const detail = isRecord(result) ? result.detail ?? result.error : null;
+        const detail = isRecord(result)
+          ? (result.detail ?? result.error)
+          : null;
         throw new Error(
-          typeof detail === "string" ? detail : "The generator could not process this file.",
+          typeof detail === "string"
+            ? detail
+            : "The generator could not process this file.",
         );
       }
       if (
@@ -135,7 +138,9 @@ export default function PlaygroundPage() {
         !isRecord(result.animation) ||
         Object.keys(result.animation).length === 0
       ) {
-        throw new Error("The generator returned an invalid animation response.");
+        throw new Error(
+          "The generator returned an invalid animation response.",
+        );
       }
 
       const animation = JSON.stringify(result.animation);

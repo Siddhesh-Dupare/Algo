@@ -26,7 +26,10 @@ export default function Header() {
           <Dialog>
             <DialogTrigger
               render={
-                <Button className="cursor-pointer rounded-full" variant="outline">
+                <Button
+                  className="cursor-pointer rounded-full"
+                  variant="outline"
+                >
                   Sign up
                 </Button>
               }
@@ -44,7 +47,10 @@ export default function Header() {
           <Dialog>
             <DialogTrigger
               render={
-                <Button className="cursor-pointer rounded-full" variant="outline">
+                <Button
+                  className="cursor-pointer rounded-full"
+                  variant="outline"
+                >
                   Sign in
                 </Button>
               }

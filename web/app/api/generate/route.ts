@@ -7,11 +7,17 @@ export async function POST(request: Request) {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Request body must be valid JSON." },
+      { status: 400 },
+    );
   }
 
   if (!body || typeof body !== "object" || Array.isArray(body)) {
-    return NextResponse.json({ error: "Request body must be an object." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Request body must be an object." },
+      { status: 400 },
+    );
   }
 
   const { filename, code } = body as Record<string, unknown>;
@@ -22,10 +28,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const generatorUrl = (process.env.GENERATOR_API_URL ?? "http://127.0.0.1:8000").replace(
-    /\/$/,
-    "",
-  );
+  const generatorUrl = (
+    process.env.GENERATOR_API_URL ?? "http://127.0.0.1:8000"
+  ).replace(/\/$/, "");
 
   try {
     const response = await fetch(`${generatorUrl}/generate`, {
@@ -38,13 +43,17 @@ export async function POST(request: Request) {
     return new Response(await response.text(), {
       status: response.status,
       headers: {
-        "Content-Type": response.headers.get("Content-Type") ?? "application/json",
+        "Content-Type":
+          response.headers.get("Content-Type") ?? "application/json",
       },
     });
   } catch (error) {
     console.error("Unable to reach the generator service.", error);
     return NextResponse.json(
-      { error: "Generator service is unavailable. Start the generator API and retry." },
+      {
+        error:
+          "Generator service is unavailable. Start the generator API and retry.",
+      },
       { status: 503 },
     );
   }

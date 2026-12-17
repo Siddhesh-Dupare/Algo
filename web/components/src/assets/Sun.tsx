@@ -14,7 +14,6 @@ const Sun = ({ isDark = false, onClick, ...props }: SunProps) => {
   const circleRef = useRef<SVGCircleElement>(null);
 
   function handleClick(e: React.MouseEvent<SVGSVGElement>) {
-
     if (!isDark) {
       gsap.to(circleRef.current, {
         duration: 0.8,

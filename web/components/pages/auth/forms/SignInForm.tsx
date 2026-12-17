@@ -39,7 +39,9 @@ export default function SignInForm() {
             autoComplete="current-password"
             required
           />
-          <FieldDescription>Enter the password for your account.</FieldDescription>
+          <FieldDescription>
+            Enter the password for your account.
+          </FieldDescription>
         </Field>
       </FieldGroup>
       <Button type="submit" className="w-full">

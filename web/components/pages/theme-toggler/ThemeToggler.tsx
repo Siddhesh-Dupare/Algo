@@ -12,7 +12,5 @@ export default function ThemeToggler() {
     setTheme(isDark ? "light" : "dark");
   }
 
-  return (
-    <Sun onClick={handleTheme} isDark={isDark} />
-  );
+  return <Sun onClick={handleTheme} isDark={isDark} />;
 }
