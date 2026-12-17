@@ -137,10 +137,11 @@ void drawPointer(SDL_Renderer* renderer, const SDL_FRect& box) {
 void drawMessage(SDL_Renderer* renderer, Text& text, const std::string& message,
                  float windowWidth, float panX, float boxTop) {
   if (message.empty()) return;
-  constexpr float kMessageH = 40.0f;
+  constexpr float kMessageH = 80.0f;
   const float w = std::min(560.0f, windowWidth);
   const SDL_FRect bounds{(windowWidth - w) * 0.5f + panX, boxTop - kMessageH - 12.0f, w, kMessageH};
-  SDL_Texture* tex = text.renderText(renderer, message.c_str(), bounds);
+  SDL_Texture* tex = text.renderText(
+      renderer, message.c_str(), bounds, static_cast<std::size_t>(w));
   if (tex) SDL_DestroyTexture(tex);
 }
 
@@ -315,6 +316,6 @@ void FrameRenderer::drawPhaseSquares(const Phases& phase, float slotTop,
     // Point at the highlighted box when there is one, else the first box.
     drawPointer(m_renderer, highlighted ? *highlighted : square.rects().front());
   }
-  if (!square.rects().empty())
+  if (animateIn && !square.rects().empty())
     drawMessage(m_renderer, text, v.message, windowWidth, panX_, square.rects().front().y);
 }

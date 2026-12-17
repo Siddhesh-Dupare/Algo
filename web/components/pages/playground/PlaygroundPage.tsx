@@ -188,7 +188,7 @@ export default function PlaygroundPage() {
   return (
     <ResizablePanelGroup
       orientation="horizontal"
-      className="fixed inset-0 h-dvh w-dvw"
+      className="h-full min-h-0 w-full"
     >
       <ResizablePanel defaultSize="40%" minSize="25%">
         <div className="flex h-full flex-col gap-4 p-5">

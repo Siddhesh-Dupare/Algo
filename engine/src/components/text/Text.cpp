@@ -17,13 +17,14 @@ Text::~Text() {
 
 SDL_Texture* Text::renderText(SDL_Renderer* renderer,
                               const char* text,
-                              const SDL_FRect& bounds) const {
+                              const SDL_FRect& bounds,
+                              std::size_t wrapLength) const {
   if (!font || !renderer || !text || !*text) return nullptr;
 
   const SDL_Color textColor{255, 255, 255, 255};
 
   // SDL3: TTF_RenderText_Blended(font, text, wrapLength, color)
-  SDL_Surface* surface = TTF_RenderText_Blended(font, text, 0, textColor);
+  SDL_Surface* surface = TTF_RenderText_Blended(font, text, wrapLength, textColor);
   if (!surface) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to render text '%s': %s", text, SDL_GetError());
     return nullptr;

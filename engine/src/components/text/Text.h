@@ -2,6 +2,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <cstddef>
 #include <string>
 
 class Text {
@@ -18,7 +19,9 @@ public:
 
   // Renders `text` centered in `bounds` (caller owns the returned texture).
   // Returns nullptr on failure.
-  SDL_Texture* renderText(SDL_Renderer* renderer, const char* text, const SDL_FRect& bounds) const;
+  SDL_Texture* renderText(SDL_Renderer* renderer, const char* text,
+                           const SDL_FRect& bounds,
+                           std::size_t wrapLength = 0) const;
 
 private:
   TTF_Font* font{nullptr};
