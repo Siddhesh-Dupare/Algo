@@ -57,12 +57,10 @@ function renderInfoAt(
   path: string,
 ): JsonObject {
   const renderInfo = isObject(value) ? value : {};
-  const objectType = renderInfo.objectType ?? (action === "initialization" ? "row" : "square");
+  const objectType =
+    renderInfo.objectType ?? (action === "initialization" ? "row" : "square");
 
-  if (
-    objectType !== "row" &&
-    objectType !== "square"
-  ) {
+  if (objectType !== "row" && objectType !== "square") {
     throw new InvalidAnimationError(`${path}.objectType is not supported.`);
   }
   if (action !== "initialization" && objectType !== "square") {
@@ -85,7 +83,9 @@ function renderInfoAt(
       highlightIndex !== null &&
       (typeof highlightIndex !== "number" || !Number.isInteger(highlightIndex))
     ) {
-      throw new InvalidAnimationError(`${path}.highlightIndex must be an integer or null.`);
+      throw new InvalidAnimationError(
+        `${path}.highlightIndex must be an integer or null.`,
+      );
     }
     result.highlightIndex = highlightIndex ?? null;
   } else if (action === "comparison") {
@@ -95,7 +95,9 @@ function renderInfoAt(
     const highlightColor = renderInfo.highlightColor;
     if (highlightColor !== undefined && highlightColor !== null) {
       if (typeof highlightColor !== "string") {
-        throw new InvalidAnimationError(`${path}.highlightColor must be a string.`);
+        throw new InvalidAnimationError(
+          `${path}.highlightColor must be a string.`,
+        );
       }
       result.highlightColor = highlightColor;
     }

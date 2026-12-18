@@ -114,7 +114,9 @@ export async function POST(request: Request) {
 
     const content = choice.message.content;
     if (typeof content !== "string" || !content.trim()) {
-      throw new InvalidAnimationError("The model returned an empty completion.");
+      throw new InvalidAnimationError(
+        "The model returned an empty completion.",
+      );
     }
 
     const animation = normalizeAnimation(parseModelJson(content));
@@ -123,16 +125,15 @@ export async function POST(request: Request) {
     console.error(`Failed to generate an animation for ${filename}.`, error);
 
     const status =
-      isObject(error) && typeof error.status === "number" && error.status === 429
+      isObject(error) &&
+      typeof error.status === "number" &&
+      error.status === 429
         ? 429
         : 502;
     const detail =
       error instanceof Error
         ? error.message
         : "The AI generator could not process this file.";
-    return NextResponse.json(
-      { detail },
-      { status },
-    );
+    return NextResponse.json({ detail }, { status });
   }
 }
