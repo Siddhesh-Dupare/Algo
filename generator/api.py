@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 from src.ai.response import generate_animation
 
 logger = logging.getLogger(__name__)
-app = FastAPI(title="AlgoLens Generator")
+app = FastAPI(title="JSON Generator")
 
 
 class GenerateRequest(BaseModel):

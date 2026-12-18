@@ -1,6 +1,6 @@
 # AlgoLens
 
-AlgoLens is a learning platform that turns uploaded source code into a step-by-step algorithm visualization. The web playground sends source code to a Python generator, which produces animation JSON for an SDL3 engine compiled to WebAssembly.
+AlgoLens is a learning platform that turns uploaded source code into a step-by-step algorithm visualization. The Next.js app sends source code to Groq from a server-side API route, which returns animation JSON for an SDL3 engine compiled to WebAssembly.
 
 > **Project status:** The playground, generator flow, and WebAssembly visualizer are implemented. The sign-in and sign-up forms are currently UI-only. The Express/MongoDB authentication backend is a scaffold and is not yet fully connected to the web forms or database.
 
@@ -9,39 +9,29 @@ AlgoLens is a learning platform that turns uploaded source code into a step-by-s
 ```text
 backend/     Express authentication API scaffold (Node.js, Mongoose, Zod)
 engine/      C++/SDL3 visualization engine and WebAssembly build
-generator/   FastAPI service that generates animation JSON using Groq
+generator/   Legacy Python generator implementation
 web/         Next.js application and playground UI
 ```
 
 ## Requirements
 
 - Node.js and npm
-- Python 3 and pip
 - A Groq API key for code-to-animation generation
 - Emscripten SDK (`emcmake` and `emcc`) and CMake to build the browser engine
 - Docker, if you want to run MongoDB locally
+- Python 3 and pip, only if you want to run the legacy generator or its tests
 
 ## Run locally
 
-### 1. Configure and run the generator
+### 1. Configure Groq
 
-Create `generator/.env` and add your Groq API key:
+Create `web/.env.local` and add your Groq API key:
 
 ```env
 GROQ_API_KEY=your_groq_api_key
 ```
 
-Install the Python dependencies and start the API:
-
-```bash
-cd generator
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn api:app --host 127.0.0.1 --port 8000
-```
-
-Keep this terminal running. The generator accepts `POST /generate` requests containing a filename and source code, and returns validated animation JSON.
+Keep this key server-side; do not prefix it with `NEXT_PUBLIC_` or commit the `.env.local` file.
 
 ### 2. Build the WebAssembly engine and start the web app
 
@@ -58,7 +48,7 @@ Open [http://localhost:3000/playground](http://localhost:3000/playground). Uploa
 
 The generated engine files are written to `web/public/engine/` and are intentionally excluded from Git. Rebuild them with `npm run build:engine` when needed.
 
-The web app proxies generation requests through `POST /api/generate`. By default, it forwards to `http://127.0.0.1:8000`; set `GENERATOR_API_URL` in the web environment if your generator runs elsewhere.
+The web app handles generation through `POST /api/generate`, which calls Groq from the server and validates the returned animation JSON. The playground limits source files to 100 KB.
 
 ## Local MongoDB
 
@@ -86,7 +76,7 @@ The `backend/` directory contains an Express API scaffold with signup-related co
 
 ## Tests and checks
 
-Generator tests:
+Legacy Python generator tests (optional):
 
 ```bash
 cd generator
@@ -120,8 +110,7 @@ npm run build:engine
 
 ## Deployment notes
 
-- Deploy the Next.js app to Vercel and set `GENERATOR_API_URL` to the publicly reachable generator service.
-- Deploy the FastAPI generator separately and configure `GROQ_API_KEY` as a secret in that host's environment; do not commit `.env` files.
+- Deploy the Next.js app and configure `GROQ_API_KEY` as a server-side secret in the hosting environment; do not commit `.env` files.
 - Use a hosted MongoDB deployment with authentication and TLS for production, and set its URI as a secret on the backend host.
 - The authentication backend and UI still need to be connected before production sign-in/sign-up is available.
-- The `localhost` MongoDB and generator addresses in the local setup are only for development.
+- The `localhost` MongoDB address in the local setup is only for development.

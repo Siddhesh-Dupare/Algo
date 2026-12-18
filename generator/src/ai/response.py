@@ -9,6 +9,8 @@ from src.schema import validate_animation_json
 
 MAX_COMPLETION_TOKENS = 8192
 
+ACTION_TYPES = {"initialization", "comparison", "update", "result"}
+
 
 def generate_response(user_input: str) -> str:
     try:
@@ -70,6 +72,25 @@ def generate_animation(source_code: str, filename: str) -> dict:
 
     if not isinstance(data, dict):
         raise ValueError("Generator response must be a JSON object.")
+
+    for frame_key, frame in data.items():
+        if (
+            frame_key.startswith("frame_")
+            and isinstance(frame, dict)
+            and isinstance(frame.get("type"), str)
+            and frame.get("type") in ACTION_TYPES
+            and not ACTION_TYPES.intersection(frame)
+        ):
+            action = frame["type"]
+            payload = dict(frame)
+            data_type = payload.pop("dataType", None)
+            if data_type is None:
+                data_type = payload.pop("variableType", None)
+            if not isinstance(data_type, str):
+                data_type = "unknown"
+            payload.pop("variableType", None)
+            payload["type"] = data_type
+            data[frame_key] = {action: payload}
 
     try:
         animation = validate_animation_json(data)

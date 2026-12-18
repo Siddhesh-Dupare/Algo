@@ -79,6 +79,36 @@ def test_generate_animation_validates_and_returns_engine_frames(monkeypatch):
     assert result["frame_1"]["initialization"]["name"] == "value"
 
 
+def test_generate_animation_normalizes_flat_action_frame(monkeypatch):
+    response = """{
+      "frame_1": {
+        "type": "initialization",
+        "name": "value",
+        "value": "1",
+        "size": 1,
+        "renderInfo": {
+          "x": 0,
+          "y": 0,
+          "objectType": "square",
+          "boxWidth": 90,
+          "boxHeight": 90,
+          "gap": 10
+        },
+        "transition": {
+          "enter": "fadeIn",
+          "exit": "stay",
+          "durationMs": 400
+        }
+      }
+    }"""
+    monkeypatch.setattr(response_module, "generate_response", lambda _: response)
+
+    result = generate_animation("int value = 1;", "main.cpp")
+
+    assert result["frame_1"]["initialization"]["name"] == "value"
+    assert result["frame_1"]["initialization"]["type"] == "unknown"
+
+
 def test_generate_animation_rejects_invalid_json(monkeypatch):
     monkeypatch.setattr(response_module, "generate_response", lambda _: "not JSON")
 

@@ -16,6 +16,7 @@ import {
   ResizablePanel,
 } from "@/components/ui/resizable";
 import { Button } from "@/components/ui/button";
+import Uploader from "./Uploader.tsx";
 
 const languageByExtension: Record<string, string> = {
   c: "C",
@@ -204,81 +205,7 @@ export default function PlaygroundPage() {
             <h1 className="mt-1 text-2xl font-semibold">Upload source code</h1>
           </div>
 
-          <div
-            aria-busy={isGenerating}
-            onDragEnter={(event) => {
-              event.preventDefault();
-              setIsDragging(true);
-            }}
-            onDragOver={(event) => event.preventDefault()}
-            onDragLeave={() => setIsDragging(false)}
-            onDrop={handleDrop}
-            className={`flex min-h-52 flex-1 flex-col items-center justify-center border border-dashed px-6 text-center transition-colors ${
-              isDragging
-                ? "border-primary bg-primary/5"
-                : "border-secondary/30 hover:border-secondary/60"
-            }`}
-          >
-            <input
-              ref={inputRef}
-              type="file"
-              accept="*/*"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-
-            {fileName ? (
-              <>
-                <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-primary/10">
-                  <FileCode2 className="size-7 text-primary" />
-                </div>
-                <p className="max-w-full truncate font-medium">{fileName}</p>
-                <p className="mt-1 text-sm text-secondary">{language}</p>
-                <div className="mt-5 flex gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => inputRef.current?.click()}
-                  >
-                    Replace
-                  </Button>
-                  <Button type="button" variant="ghost" onClick={clearFile}>
-                    <X />
-                    Remove
-                  </Button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="mb-4 flex size-14 items-center justify-center rounded-full bg-secondary/10">
-                  <Upload className="size-7 text-secondary" />
-                </div>
-                <p className="font-medium">Drop a source file here</p>
-                <p className="mt-1 text-sm text-secondary">
-                  or choose a file from your device
-                </p>
-                <Button
-                  type="button"
-                  className="mt-5"
-                  onClick={() => inputRef.current?.click()}
-                >
-                  <Upload />
-                  Choose file
-                </Button>
-              </>
-            )}
-          </div>
-
-          {error && (
-            <p className="text-sm text-red-600" role="alert">
-              {error}
-            </p>
-          )}
-          {status && (
-            <p className="text-sm text-secondary" role="status">
-              {status}
-            </p>
-          )}
+          <Uploader />
         </div>
       </ResizablePanel>
 
