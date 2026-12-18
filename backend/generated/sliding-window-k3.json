@@ -1,0 +1,632 @@
+{
+  "frame_1": {
+    "initialization": {
+      "type": "initialization",
+      "name": "nums",
+      "value": "[2,1,5,1,3,2]",
+      "size": 6,
+      "renderInfo": {
+        "x": 0,
+        "y": 0,
+        "objectType": "row",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": null
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_2": {
+    "initialization": {
+      "type": "initialization",
+      "name": "k",
+      "value": "3",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 120,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_3": {
+    "initialization": {
+      "type": "initialization",
+      "name": "windowSum",
+      "value": "0",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_4": {
+    "comparison": {
+      "type": "comparison",
+      "name": "i < k",
+      "value": "0",
+      "index": 0,
+      "target": 3,
+      "result": true,
+      "message": "Loop index i=0 is less than k=3, enter first loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 360,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_5": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "2",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_6": {
+    "comparison": {
+      "type": "comparison",
+      "name": "i < k",
+      "value": "1",
+      "index": 0,
+      "target": 3,
+      "result": true,
+      "message": "Loop index i=1 is less than k=3, continue first loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 360,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_7": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "3",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_8": {
+    "comparison": {
+      "type": "comparison",
+      "name": "i < k",
+      "value": "2",
+      "index": 0,
+      "target": 3,
+      "result": true,
+      "message": "Loop index i=2 is less than k=3, continue first loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 360,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_9": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "8",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_10": {
+    "comparison": {
+      "type": "comparison",
+      "name": "i < k",
+      "value": "3",
+      "index": 0,
+      "target": 3,
+      "result": false,
+      "message": "Loop index i=3 is not less than k=3, exit first loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 360,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_11": {
+    "initialization": {
+      "type": "initialization",
+      "name": "maxSum",
+      "value": "8",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_12": {
+    "initialization": {
+      "type": "initialization",
+      "name": "maxStart",
+      "value": "0",
+      "size": 1,
+      "renderInfo": {
+        "x": 0,
+        "y": 600,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0
+      },
+      "transition": {
+        "enter": "fadeIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_13": {
+    "comparison": {
+      "type": "comparison",
+      "name": "right < nums.size()",
+      "value": "3",
+      "index": 0,
+      "target": 6,
+      "result": true,
+      "message": "Right index 3 is less than array size 6, enter second loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 720,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_14": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "7",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_15": {
+    "comparison": {
+      "type": "comparison",
+      "name": "windowSum > maxSum",
+      "value": "7",
+      "index": 0,
+      "target": 8,
+      "result": false,
+      "message": "Window sum 7 is not greater than max sum 8, no update",
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_16": {
+    "comparison": {
+      "type": "comparison",
+      "name": "right < nums.size()",
+      "value": "4",
+      "index": 0,
+      "target": 6,
+      "result": true,
+      "message": "Right index 4 is less than array size 6, continue second loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 720,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_17": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "9",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_18": {
+    "comparison": {
+      "type": "comparison",
+      "name": "windowSum > maxSum",
+      "value": "9",
+      "index": 0,
+      "target": 8,
+      "result": true,
+      "message": "Window sum 9 is greater than max sum 8, update max",
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightFound",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_19": {
+    "update": {
+      "type": "update",
+      "name": "maxSum",
+      "value": "9",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_20": {
+    "update": {
+      "type": "update",
+      "name": "maxStart",
+      "value": "2",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 600,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_21": {
+    "comparison": {
+      "type": "comparison",
+      "name": "right < nums.size()",
+      "value": "5",
+      "index": 0,
+      "target": 6,
+      "result": true,
+      "message": "Right index 5 is less than array size 6, continue second loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 720,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_22": {
+    "update": {
+      "type": "update",
+      "name": "windowSum",
+      "value": "6",
+      "indexChange": 0,
+      "renderInfo": {
+        "x": 0,
+        "y": 240,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "valueChangeSlideRight",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_23": {
+    "comparison": {
+      "type": "comparison",
+      "name": "windowSum > maxSum",
+      "value": "6",
+      "index": 0,
+      "target": 9,
+      "result": false,
+      "message": "Window sum 6 is not greater than max sum 9, no update",
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_24": {
+    "comparison": {
+      "type": "comparison",
+      "name": "right < nums.size()",
+      "value": "6",
+      "index": 0,
+      "target": 6,
+      "result": false,
+      "message": "Right index 6 is not less than array size 6, exit second loop",
+      "renderInfo": {
+        "x": 0,
+        "y": 720,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10,
+        "highlightIndex": 0,
+        "highlightColor": "yellow",
+        "pointerX": 0,
+        "pointerY": 0
+      },
+      "transition": {
+        "enter": "highlightInPlace",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_25": {
+    "result": {
+      "type": "result",
+      "name": "maxSum",
+      "value": "9",
+      "index": 0,
+      "message": "Maximum window sum is 9",
+      "renderInfo": {
+        "x": 0,
+        "y": 480,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "popIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  },
+  "frame_26": {
+    "result": {
+      "type": "result",
+      "name": "maxStart",
+      "value": "2",
+      "index": 0,
+      "message": "Window starts at index 2",
+      "renderInfo": {
+        "x": 0,
+        "y": 600,
+        "objectType": "square",
+        "boxWidth": 90,
+        "boxHeight": 90,
+        "gap": 10
+      },
+      "transition": {
+        "enter": "popIn",
+        "exit": "stay",
+        "durationMs": 400
+      }
+    }
+  }
+}

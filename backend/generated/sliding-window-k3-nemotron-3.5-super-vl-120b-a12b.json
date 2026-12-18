@@ -1,0 +1,734 @@
+{
+  "frame_1": {
+    "type": "initialization",
+    "name": "nums",
+    "value": "[2,1,5,1,3,2]",
+    "size": 6,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "row",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_2": {
+    "type": "initialization",
+    "name": "k",
+    "value": "3",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_3": {
+    "type": "initialization",
+    "name": "windowSum",
+    "value": "0",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_4": {
+    "type": "initialization",
+    "name": "i",
+    "value": "0",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_5": {
+    "type": "comparison",
+    "name": "i < k",
+    "value": "0",
+    "index": 0,
+    "target": 3,
+    "result": true,
+    "message": "i is 0 and k is 3; 0 < 3 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_6": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "2",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_7": {
+    "type": "update",
+    "name": "i",
+    "value": "1",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_8": {
+    "type": "comparison",
+    "name": "i < k",
+    "value": "1",
+    "index": 0,
+    "target": 3,
+    "result": true,
+    "message": "i is 1 and k is 3; 1 < 3 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_9": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "3",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_10": {
+    "type": "update",
+    "name": "i",
+    "value": "2",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_11": {
+    "type": "comparison",
+    "name": "i < k",
+    "value": "2",
+    "index": 0,
+    "target": 3,
+    "result": true,
+    "message": "i is 2 and k is 3; 2 < 3 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_12": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "8",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_13": {
+    "type": "update",
+    "name": "i",
+    "value": "3",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_14": {
+    "type": "comparison",
+    "name": "i < k",
+    "value": "3",
+    "index": 0,
+    "target": 3,
+    "result": false,
+    "message": "i is 3 and k is 3; 3 < 3 is false, so the first loop ends.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_15": {
+    "type": "initialization",
+    "name": "maxSum",
+    "value": "8",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_16": {
+    "type": "initialization",
+    "name": "maxStart",
+    "value": "0",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_17": {
+    "type": "initialization",
+    "name": "right",
+    "value": "3",
+    "size": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": null
+    },
+    "transition": {
+      "enter": "fadeIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_18": {
+    "type": "comparison",
+    "name": "right < nums.size()",
+    "value": "3",
+    "index": 0,
+    "target": 6,
+    "result": true,
+    "message": "right is 3 and nums.size() is 6; 3 < 6 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_19": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "7",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_20": {
+    "type": "comparison",
+    "name": "windowSum > maxSum",
+    "value": "7",
+    "index": 0,
+    "target": 8,
+    "result": false,
+    "message": "windowSum is 7 and maxSum is 8; 7 > 8 is false, so no update.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_21": {
+    "type": "update",
+    "name": "right",
+    "value": "4",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_22": {
+    "type": "comparison",
+    "name": "right < nums.size()",
+    "value": "4",
+    "index": 0,
+    "target": 6,
+    "result": true,
+    "message": "right is 4 and nums.size() is 6; 4 < 6 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_23": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "9",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_24": {
+    "type": "comparison",
+    "name": "windowSum > maxSum",
+    "value": "9",
+    "index": 0,
+    "target": 8,
+    "result": true,
+    "message": "windowSum is 9 and maxSum is 8; 9 > 8 is true, so maxSum and maxStart are updated.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_25": {
+    "type": "update",
+    "name": "maxSum",
+    "value": "9",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_26": {
+    "type": "update",
+    "name": "maxStart",
+    "value": "2",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_27": {
+    "type": "update",
+    "name": "right",
+    "value": "5",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_28": {
+    "type": "comparison",
+    "name": "right < nums.size()",
+    "value": "5",
+    "index": 0,
+    "target": 6,
+    "result": true,
+    "message": "right is 5 and nums.size() is 6; 5 < 6 is true, so the loop body runs.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_29": {
+    "type": "update",
+    "name": "windowSum",
+    "value": "6",
+    "indexChange": 0,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_30": {
+    "type": "comparison",
+    "name": "windowSum > maxSum",
+    "value": "6",
+    "index": 0,
+    "target": 9,
+    "result": false,
+    "message": "windowSum is 6 and maxSum is 9; 6 > 9 is false, so no update.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_31": {
+    "type": "update",
+    "name": "right",
+    "value": "6",
+    "indexChange": 1,
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "valueChangeSlideRight",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_32": {
+    "type": "comparison",
+    "name": "right < nums.size()",
+    "value": "6",
+    "index": 0,
+    "target": 6,
+    "result": false,
+    "message": "right is 6 and nums.size() is 6; 6 < 6 is false, so the sliding window loop ends.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10,
+      "highlightIndex": 0,
+      "highlightColor": "yellow",
+      "pointerX": 0,
+      "pointerY": 0
+    },
+    "transition": {
+      "enter": "highlightInPlace",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_33": {
+    "type": "result",
+    "name": "Maximum window sum",
+    "value": "9",
+    "index": 0,
+    "message": "The maximum window sum is 9.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "popIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  },
+  "frame_34": {
+    "type": "result",
+    "name": "Window starts at index",
+    "value": "2",
+    "index": 2,
+    "message": "The window starts at index 2.",
+    "renderInfo": {
+      "x": 0,
+      "y": 0,
+      "objectType": "square",
+      "boxWidth": 90,
+      "boxHeight": 90,
+      "gap": 10
+    },
+    "transition": {
+      "enter": "popIn",
+      "exit": "stay",
+      "durationMs": 400
+    }
+  }
+}

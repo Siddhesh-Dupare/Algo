@@ -69,6 +69,8 @@ if(EMSCRIPTEN)
   set(ENGINE_WEB_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../web/public/engine")
   file(MAKE_DIRECTORY "${ENGINE_WEB_OUTPUT_DIR}")
 
+  target_compile_options(game PRIVATE "-fexceptions")
+
   set_target_properties(game PROPERTIES
     OUTPUT_NAME "algolens-engine"
     RUNTIME_OUTPUT_DIRECTORY "${ENGINE_WEB_OUTPUT_DIR}"
@@ -84,6 +86,7 @@ if(EMSCRIPTEN)
   )
 
   target_link_options(game PRIVATE
+    "-fexceptions"
     "--shell-file=${CMAKE_CURRENT_SOURCE_DIR}/web_shell.html"
     "-sALLOW_MEMORY_GROWTH=1"
     "-sENVIRONMENT=web"

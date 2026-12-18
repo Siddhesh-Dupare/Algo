@@ -51,12 +51,16 @@ describe("model output generation", () => {
   });
 
   it("returns generated JSON from the model response", async () => {
+    let generationRequest;
     const modelClient = {
       chat: {
         completions: {
-          create: async () => ({
-            choices: [{ message: { content: '{"frame_1":{}}' } }],
-          }),
+          create: async (options) => {
+            generationRequest = options;
+            return {
+              choices: [{ message: { content: '{"frame_1":{}}' } }],
+            };
+          },
         },
       },
     };
@@ -67,5 +71,8 @@ describe("model output generation", () => {
 
     expect(response.statusCode).to.equal(200);
     expect(response.body.generatedJson).to.equal('{"frame_1":{}}');
+    expect(generationRequest.messages[0].content).to.include(
+      'The engine supports only these actions: "initialization", "comparison",',
+    );
   });
 });

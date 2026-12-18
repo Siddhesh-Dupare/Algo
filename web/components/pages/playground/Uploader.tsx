@@ -2,7 +2,7 @@
 
 import { ChangeEvent, useState } from "react";
 
-import { Upload } from "lucide-react";
+import { LoaderCircle, Upload } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -14,21 +14,29 @@ import {
   EmptyContent,
 } from "@/components/ui/empty";
 
-export default function Uploader() {
+type UploaderProps = {
+  onAnimationGenerated: (json: string) => void;
+};
+
+export default function Uploader({ onAnimationGenerated }: UploaderProps) {
   const codeExtensions = [".cpp", ".py", ".js", ".java", ".c", ".ts"];
   const [file, setFile] = useState<File | null>(null);
-  const [generatedJson, setGeneratedJson] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [status, setStatus] = useState("");
+  const [error, setError] = useState("");
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    if (event.target.files) {
-      console.log(event.target.files[0].text());
-      setFile(event.target.files[0]);
-    }
+    setFile(event.target.files?.[0] ?? null);
+    setStatus("");
+    setError("");
   }
 
   async function handleFileUpload() {
-    if (!file) return;
+    if (!file || isGenerating) return;
 
+    setIsGenerating(true);
+    setStatus("Generating visualization. This may take a moment...");
+    setError("");
     try {
       const code = await file.text();
 
@@ -47,13 +55,30 @@ export default function Uploader() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error('The generatoe could not process this file');
+        const detail =
+          typeof result?.errors === "string"
+            ? result.errors
+            : typeof result?.message === "string"
+              ? result.message
+              : "The generator could not process this file.";
+        throw new Error(detail);
       }
 
-      setGeneratedJson(result.generatedJson);
-      console.log(generatedJson);
+      if (typeof result.generatedJson !== "string") {
+        throw new Error("The generator returned an invalid response.");
+      }
+
+      onAnimationGenerated(result.generatedJson);
+      setStatus("JSON generated. Loading visualization...");
     } catch (caughtError) {
-      console.log(`Error in the frontend ${caughtError}`);
+      setStatus("");
+      setError(
+        caughtError instanceof Error
+          ? caughtError.message
+          : "The file could not be processed.",
+      );
+    } finally {
+      setIsGenerating(false);
     }
   }
 
@@ -87,6 +112,7 @@ export default function Uploader() {
                   type="file"
                   accept={codeExtensions.join(",")}
                   onChange={handleFileChange}
+                  disabled={isGenerating}
                 />
               </label>
             } />
@@ -96,12 +122,30 @@ export default function Uploader() {
                 type="button"
                 size="sm"
                 onClick={handleFileUpload}
+                disabled={isGenerating}
               >
-                Generate JSON
+                {isGenerating ? (
+                  <>
+                    <LoaderCircle className="animate-spin" />
+                    Generating...
+                  </>
+                ) : (
+                  "Generate JSON"
+                )}
               </Button>
             )}
         </EmptyContent>
       </Empty>
+      {status && (
+        <p className="text-sm text-secondary" role="status" aria-live="polite">
+          {status}
+        </p>
+      )}
+      {error && (
+        <p className="text-sm text-red-600" role="alert">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
