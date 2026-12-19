@@ -1,27 +1,13 @@
 import jwt from "jsonwebtoken";
 import "dotenv/config";
 
-function getCookies(request, name) {
-  const cookies = request.headers.cookie?.split(";") ?? [];
-
-  for (const cookie of cookies) {
-    const [key, ...valueParts] = cookie.trim().split("=");
-
-    if (key === name) {
-      return decodeURIComponent(valueParts.join("="));
-    }
-  }
-
-  return undefined;
-}
-
 export function authenticateToken(request, response, next) {
   try {
     if (!process.env.JWT_ACCESS_TOKEN) {
       throw new Error("JWT token is not configured");
     }
 
-    const token = getCookies(request, "accessToken");
+    const token = request.cookies?.accessToken;
 
     if (!token) {
       return response.status(401).json({

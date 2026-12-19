@@ -1,9 +1,76 @@
 import { z } from "zod";
 import bcrypt from "bcrypt";
-import jwt from "jsonwebtoken";
 
 import User from "../model/user.model.js";
 import { signupSchema, signinSchema } from "../schema/auth.schema.js";
+import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/tokens.js";
+import { setAuthCookies, getRefreshToken, clearAuthCookies } from "../utils/cookies.js";
+
+export const refresh = async (request, response) => {
+  try {
+    const incomingRefreshToken = getRefreshToken(request);
+    if (!incomingRefreshToken) {
+      return response.status(401).json({
+        success: false,
+        message: "No refresh token"
+      });
+    }
+
+    let decoded;
+    try {
+      decoded = verifyRefreshToken(incomingRefreshToken);
+    } catch (error) {
+      console.log(`Cannot decode refresh token ${error}`);
+      return response.status(403).json({
+        success: false,
+        message: "Invalid refresh token"
+      });
+    }
+
+    const user = await User.findById(decoded.userId).select("+refreshToken");
+    if (!user || !user.refreshToken) {
+      return response.status(403).json({
+        success: false,
+        message: "Invalid refresh token"
+      })
+    }
+
+    const isValid = await bcrypt.compare(incomingRefreshToken, user.refreshToken);
+    if (!isValid) {
+      user.refreshToken = null;
+      await user.save();
+      return response.status(403).json({
+        success: false,
+        message: "Token reuse detected"
+      })
+    }
+
+    const newAccessToken = generateAccessToken(user);
+    const newRefreshToken = generateRefreshToken(user);
+    user.refreshToken = await bcrypt.hash(newRefreshToken, 12);
+    await user.save();
+
+    setAuthCookies(response, newAccessToken, newRefreshToken);
+
+    return response.status(200).json({
+      success: true,
+      message: "Tokens refreshed",
+      user: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role
+      }
+    })
+  } catch (error) {
+    console.log(`Refresh token error ${error}`);
+
+    return response.status(500).json({
+      success: false,
+      message: "Internal server error"
+    })
+  }
+}
 
 export const signup = async (request, response) => {
   try {
@@ -37,6 +104,12 @@ export const signup = async (request, response) => {
       role: "user",
     });
 
+    const accessToken = generateAccessToken(user);
+    const refreshToken = generateRefreshToken(user);
+    user.refreshToken = await bcrypt.hash(refreshToken, 12);
+    await user.save();
+    setAuthCookies(response, accessToken, refreshToken);
+
     response.status(200).json({
       success: true,
       message: "Account created",
@@ -61,7 +134,6 @@ export const signup = async (request, response) => {
 export const signin = async (request, response) => {
   try {
     const result = signinSchema.safeParse(request.body);
-
     if (!result.success) {
       return response.status(400).json({
         success: false,
@@ -71,55 +143,42 @@ export const signin = async (request, response) => {
     }
 
     const { email, password } = result.data;
+    const user = await User.findOne({ email }).select("+password");
 
-    const existingUser = await User.findOne({ email }).select("+password");
-
-    if (!existingUser) {
+    if (!user) {
       return response.status(401).json({
         success: false,
-        message: "Email does not exists",
+        message: "Email does not exists"
       });
     }
 
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      existingUser.password,
-    );
-
-    if (!isPasswordValid) {
+    const isValid = await bcrypt.compare(password, user.password);
+    if (!isValid) {
       return response.status(401).json({
         success: false,
         message: "Invalid password",
       });
     }
 
-    if (!process.env.JWT_ACCESS_TOKEN) {
-      throw new Error("JWT Access token is required");
-    }
+    const accessToken = generateAccessToken(user);
+    const refreshToken = generateRefreshToken(user);
 
-    const token = jwt.sign(
-      {
-        userId: existingUser._id,
-        role: existingUser.role,
-      },
-      process.env.JWT_ACCESS_TOKEN,
-      { expiresIn: "1h" },
-    );
+    user.refreshToken = await bcrypt.hash(refreshToken, 12);
+    await user.save();
 
-    response.setHeader(
-      "Set-Cookie",
-      `accessToken=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=3000; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
-    );
+    setAuthCookies(response, accessToken, refreshToken);
 
     return response.status(200).json({
       success: true,
       message: "Login Successfull",
       user: {
-        id: existingUser._id,
-        fullName: existingUser.fullName,
-        role: existingUser.role,
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
       },
     });
+
   } catch (error) {
     console.log(`Failed to signin user ${error}`);
 
@@ -130,6 +189,30 @@ export const signin = async (request, response) => {
     });
   }
 };
+
+export const signout = async (request, response) => {
+  try {
+    const incomingRefreshToken = getRefreshToken(request);
+    if (incomingRefreshToken) {
+      const decoded = verifyRefreshToken(incomingRefreshToken);
+      if (decoded?.userId) {
+        await User.findByIdAndUpdate(decoded.userId, { refreshToken: null });
+      }
+    }
+
+    clearAuthCookies(response);
+    return response.status(200).json({
+      success: true,
+      message: "Logged out"
+    });
+  } catch {
+    clearAuthCookies(response);
+    return response.status(200).json({
+      success: true,
+      message: "Logged out"
+    });
+  }
+}
 
 export const getProfile = async (request, response) => {
   try {

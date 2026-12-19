@@ -26,6 +26,16 @@ const userModel = new mongoose.Schema(
       enum: ["user", "admin"],
       default: "user",
     },
+    refreshToken: {
+      type: String,
+      select: false,
+      default: null,
+    },
+    tokenVersion: {
+      type: Number,
+      default: 0,
+      select: false,
+    }
   },
   { timestamps: true },
 );
