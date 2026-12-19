@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import cookieParser from "cookie-parser";
 import "dotenv/config";
 
 import authRouter from "./routes/auth.route.js";
@@ -13,6 +14,8 @@ server.use(
     credentials: true,
   }),
 );
+
+server.use(cookieParser());
 server.use(express.json());
 server.use("/api/auth", authRouter);
 server.use("/api", generateRouter);

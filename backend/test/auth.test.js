@@ -11,7 +11,10 @@ chai.use(chaiHttp);
 const { expect } = chai;
 
 before(async () => {
-  await mongoose.connect(process.env.MONGODB_URI);
+  if (!process.env.MONGODB_URI_TEST) {
+    throw new Error("MONGODB_URI_TEST environment variable is required for tests");
+  }
+  await mongoose.connect(process.env.MONGODB_URI_TEST);
   await User.init();
 });
 

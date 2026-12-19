@@ -60,7 +60,7 @@ export const signup = async (request, response) => {
 
 export const signin = async (request, response) => {
   try {
-    const result = await signinSchema.safeParse(request.body);
+    const result = signinSchema.safeParse(request.body);
 
     if (!result.success) {
       return response.status(400).json({
@@ -100,7 +100,7 @@ export const signin = async (request, response) => {
     const token = jwt.sign(
       {
         userId: existingUser._id,
-        roke: existingUser.role,
+        role: existingUser.role,
       },
       process.env.JWT_ACCESS_TOKEN,
       { expiresIn: "1h" },
