@@ -1,4 +1,6 @@
+import { z } from "zod";
 import bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
 import User from "../model/user.model.js";
 import { signupSchema, signinSchema } from "../schema/auth.schema.js";
@@ -11,7 +13,7 @@ export const signup = async (request, response) => {
       return response.status(400).json({
         success: false,
         message: "validation failed",
-        errors: result.error.flatten().fieldErrors,
+        errors: z.treeifyError(result.error),
       });
     }
 
@@ -58,7 +60,7 @@ export const signup = async (request, response) => {
 
 export const signin = async (request, response) => {
   try {
-    const result = await signinSchema.safeParse(request.data);
+    const result = await signinSchema.safeParse(request.body);
 
     if (!result.success) {
       return response.status(400).json({
@@ -70,7 +72,7 @@ export const signin = async (request, response) => {
 
     const { email, password } = result.data;
 
-    const existingEmail = await User.findOne({ email }).select("+password");
+    const existingUser = await User.findOne({ email }).select("+password");
 
     if (!existingUser) {
       return response.status(401).json({
@@ -81,7 +83,7 @@ export const signin = async (request, response) => {
 
     const isPasswordValid = await bcrypt.compare(
       password,
-      existinEmail.password,
+      existingUser.password,
     );
 
     if (!isPasswordValid) {
@@ -91,13 +93,31 @@ export const signin = async (request, response) => {
       });
     }
 
+    if (!process.env.JWT_ACCESS_TOKEN) {
+      throw new Error("JWT Access token is required");
+    }
+
+    const token = jwt.sign(
+      {
+        userId: existingUser._id,
+        roke: existingUser.role,
+      },
+      process.env.JWT_ACCESS_TOKEN,
+      { expiresIn: "1h" },
+    );
+
+    response.setHeader(
+      "Set-Cookie",
+      `accessToken=${encodeURIComponent(token)}; HttpOnly; Path=/; Max-Age=3000; SameSite=Lax${process.env.NODE_ENV === "production" ? "; Secure" : ""}`,
+    );
+
     return response.status(200).json({
       success: true,
       message: "Login Successfull",
       user: {
-        id: existingEmail._id,
-        fullName: existingEmail.fullName,
-        role: existingEmail.role,
+        id: existingUser._id,
+        fullName: existingUser.fullName,
+        role: existingUser.role,
       },
     });
   } catch (error) {

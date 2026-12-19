@@ -18,11 +18,13 @@ if (!apiKey) {
         messages: [
           {
             role: "system",
-            content: "Return only one valid JSON object. No markdown or extra text.",
+            content:
+              "Return only one valid JSON object. No markdown or extra text.",
           },
           {
             role: "user",
-            content: 'Return a JSON object with one property: {"model_test":"ok"}',
+            content:
+              'Return a JSON object with one property: {"model_test":"ok"}',
           },
         ],
         temperature: 0,
@@ -49,7 +51,9 @@ if (!apiKey) {
     try {
       result = JSON.parse(content);
     } catch {
-      throw new Error(`The model did not return valid JSON. Response: ${content}`);
+      throw new Error(
+        `The model did not return valid JSON. Response: ${content}`,
+      );
     }
 
     if (
@@ -57,7 +61,9 @@ if (!apiKey) {
       result === null ||
       Array.isArray(result)
     ) {
-      throw new Error("The model response is valid JSON, but it is not an object.");
+      throw new Error(
+        "The model response is valid JSON, but it is not an object.",
+      );
     }
 
     console.log("Model JSON test passed:", JSON.stringify(result));

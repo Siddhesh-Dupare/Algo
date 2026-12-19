@@ -160,7 +160,8 @@ export function createGenerateJsonHandler(modelClient = openai) {
       return response.status(500).json({
         success: false,
         message: "Failed to generate JSON",
-        errors: error instanceof Error ? error.message : "Unknown generation error",
+        errors:
+          error instanceof Error ? error.message : "Unknown generation error",
       });
     }
   };

@@ -69,7 +69,9 @@ int main() {
       throw new Error("The API returned no completion choices.");
     }
     if (choice.finish_reason === "length") {
-      throw new Error("Nemotron stopped at the token limit before completing JSON.");
+      throw new Error(
+        "Nemotron stopped at the token limit before completing JSON.",
+      );
     }
 
     const content = choice.message.content;
@@ -85,7 +87,9 @@ int main() {
     try {
       animation = JSON.parse(jsonText);
     } catch {
-      throw new Error(`Nemotron did not return valid JSON. Response:\n${content}`);
+      throw new Error(
+        `Nemotron did not return valid JSON. Response:\n${content}`,
+      );
     }
 
     if (
@@ -93,7 +97,9 @@ int main() {
       animation === null ||
       Array.isArray(animation)
     ) {
-      throw new Error("Nemotron returned JSON, but the root value is not an object.");
+      throw new Error(
+        "Nemotron returned JSON, but the root value is not an object.",
+      );
     }
 
     const frameEntries = Object.entries(animation);
@@ -128,7 +134,9 @@ int main() {
       );
     }
 
-    console.log(`Model generated valid animation JSON (${frameEntries.length} frames).`);
+    console.log(
+      `Model generated valid animation JSON (${frameEntries.length} frames).`,
+    );
     console.log(`Saved result to ${resolve(outputPath)}`);
     console.log(JSON.stringify(animation, null, 2));
   } catch (error) {
