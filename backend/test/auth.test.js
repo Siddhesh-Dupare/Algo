@@ -19,6 +19,42 @@ after(async () => {
   await mongoose.disconnect();
 });
 
+describe("get profile", () => {
+  beforeEach(async () => {
+    await User.deleteMany({});
+  });
+
+  it("should get 200 with user profile", async () => {
+    await request.execute(server).post("/api/auth/signup").send({
+      fullName: "Anthony Salace",
+      email: "anthony@gmail.com",
+      password: "Anthony@12345",
+    });
+
+    const signinResponse = await request
+      .execute(server)
+      .post("/api/auth/signin")
+      .send({
+        email: "anthony@gmail.com",
+        password: "Anthony@12345",
+      });
+
+    expect(signinResponse).to.have.status(200);
+    const cookies = signinResponse.headers["set-cookie"];
+
+    const profileResponse = await request
+      .execute(server)
+      .get("/api/auth/profile")
+      .set("Cookie", cookies);
+
+    expect(profileResponse).to.have.status(200);
+    expect(profileResponse.body.success).to.equal(true);
+    expect(profileResponse.body.data.fullName).to.equal("Anthony Salace");
+    expect(profileResponse.body.data.email).to.equal("anthony@gmail.com");
+    expect(profileResponse.body.data.role).to.equal("user");
+  });
+});
+
 describe("signin api", () => {
   beforeEach(async () => {
     await User.deleteMany({});

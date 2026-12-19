@@ -130,3 +130,33 @@ export const signin = async (request, response) => {
     });
   }
 };
+
+export const getProfile = async (request, response) => {
+  try {
+    const user = await User.findById(request.user.userId).select("-password");
+
+    if (!user) {
+      return response.status(404).json({
+        success: false,
+        message: "User is not found",
+      });
+    }
+
+    return response.status(200).json({
+      success: true,
+      data: {
+        id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    console.log(`Failed to get profile ${error}`);
+
+    return response.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
