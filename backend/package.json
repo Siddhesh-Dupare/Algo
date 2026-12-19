@@ -21,6 +21,7 @@
     "mocha": "^12.0.3",
     "mongoose": "^9.13.6",
     "nodemon": "^3.1.14",
+    "pino-pretty": "^13.2.0",
     "prettier": "3.10.3"
   },
   "dependencies": {
@@ -30,6 +31,8 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "openai": "^7.77.0",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
     "zod": "^4.6.7"
   }
 }

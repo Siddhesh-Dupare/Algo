@@ -5,7 +5,7 @@ import {
   signin,
   getProfile,
   signout,
-  refresh
+  refresh,
 } from "../controller/auth.controller.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 

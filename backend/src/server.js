@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import logger from "./logger.js";
 import "dotenv/config";
 
 import authRouter from "./routes/auth.route.js";
@@ -23,7 +24,7 @@ server.use("/api", generateRouter);
 export async function startServer() {
   const PORT = process.env.PORT;
   server.listen(PORT, () => {
-    console.log(`Server is running on http://localhost:${PORT}`);
+    logger.info(`Server is running on http://localhost:${PORT}`);
   });
   return server;
 }

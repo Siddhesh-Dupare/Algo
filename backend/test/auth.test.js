@@ -142,9 +142,6 @@ describe("signup api", () => {
         password: "Anthony@12345",
       });
 
-    if (response.status !== 200)
-      console.log("User Creation Error ", response.body);
-
     expect(response).to.have.status(200);
     expect(response.body.success).to.equal(true);
     expect(response.body.data.fullName).to.equal("Anthony Salace");

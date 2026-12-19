@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import logger from "../logger.js";
 import "dotenv/config";
 
 export function authenticateToken(request, response, next) {
@@ -20,7 +21,7 @@ export function authenticateToken(request, response, next) {
     request.user = decoded;
     next();
   } catch (error) {
-    console.log(`Failed at authentication of token ${error}`);
+    logger.error(`Failed at authentication of token ${error}`);
 
     return response.status(403).json({
       success: false,

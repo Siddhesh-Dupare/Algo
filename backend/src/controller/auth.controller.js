@@ -3,8 +3,17 @@ import bcrypt from "bcrypt";
 
 import User from "../model/user.model.js";
 import { signupSchema, signinSchema } from "../schema/auth.schema.js";
-import { generateAccessToken, generateRefreshToken, verifyRefreshToken } from "../utils/tokens.js";
-import { setAuthCookies, getRefreshToken, clearAuthCookies } from "../utils/cookies.js";
+import {
+  generateAccessToken,
+  generateRefreshToken,
+  verifyRefreshToken,
+} from "../utils/tokens.js";
+import {
+  setAuthCookies,
+  getRefreshToken,
+  clearAuthCookies,
+} from "../utils/cookies.js";
+import logger from "../logger.js";
 
 export const refresh = async (request, response) => {
   try {
@@ -12,7 +21,7 @@ export const refresh = async (request, response) => {
     if (!incomingRefreshToken) {
       return response.status(401).json({
         success: false,
-        message: "No refresh token"
+        message: "No refresh token",
       });
     }
 
@@ -20,10 +29,10 @@ export const refresh = async (request, response) => {
     try {
       decoded = verifyRefreshToken(incomingRefreshToken);
     } catch (error) {
-      console.log(`Cannot decode refresh token ${error}`);
+      logger.error(`Cannot decode refresh token ${error}`);
       return response.status(403).json({
         success: false,
-        message: "Invalid refresh token"
+        message: "Invalid refresh token",
       });
     }
 
@@ -31,18 +40,21 @@ export const refresh = async (request, response) => {
     if (!user || !user.refreshToken) {
       return response.status(403).json({
         success: false,
-        message: "Invalid refresh token"
-      })
+        message: "Invalid refresh token",
+      });
     }
 
-    const isValid = await bcrypt.compare(incomingRefreshToken, user.refreshToken);
+    const isValid = await bcrypt.compare(
+      incomingRefreshToken,
+      user.refreshToken,
+    );
     if (!isValid) {
       user.refreshToken = null;
       await user.save();
       return response.status(403).json({
         success: false,
-        message: "Token reuse detected"
-      })
+        message: "Token reuse detected",
+      });
     }
 
     const newAccessToken = generateAccessToken(user);
@@ -59,18 +71,18 @@ export const refresh = async (request, response) => {
         id: user._id,
         fullName: user.fullName,
         email: user.email,
-        role: user.role
-      }
-    })
+        role: user.role,
+      },
+    });
   } catch (error) {
-    console.log(`Refresh token error ${error}`);
+    logger.error(`Refresh token error ${error}`);
 
     return response.status(500).json({
       success: false,
-      message: "Internal server error"
-    })
+      message: "Internal server error",
+    });
   }
-}
+};
 
 export const signup = async (request, response) => {
   try {
@@ -121,7 +133,7 @@ export const signup = async (request, response) => {
       },
     });
   } catch (error) {
-    console.log(`Signup controller failed ${error}`);
+    logger.error(`Signup controller failed ${error}`);
 
     return response.status(500).json({
       success: false,
@@ -148,7 +160,7 @@ export const signin = async (request, response) => {
     if (!user) {
       return response.status(401).json({
         success: false,
-        message: "Email does not exists"
+        message: "Email does not exists",
       });
     }
 
@@ -178,9 +190,8 @@ export const signin = async (request, response) => {
         role: user.role,
       },
     });
-
   } catch (error) {
-    console.log(`Failed to signin user ${error}`);
+    logger.error(`Failed to signin user ${error}`);
 
     return response.status(500).json({
       success: false,
@@ -203,16 +214,16 @@ export const signout = async (request, response) => {
     clearAuthCookies(response);
     return response.status(200).json({
       success: true,
-      message: "Logged out"
+      message: "Logged out",
     });
   } catch {
     clearAuthCookies(response);
     return response.status(200).json({
       success: true,
-      message: "Logged out"
+      message: "Logged out",
     });
   }
-}
+};
 
 export const getProfile = async (request, response) => {
   try {
@@ -235,7 +246,7 @@ export const getProfile = async (request, response) => {
       },
     });
   } catch (error) {
-    console.log(`Failed to get profile ${error}`);
+    logger.error(`Failed to get profile ${error}`);
 
     return response.status(500).json({
       success: false,

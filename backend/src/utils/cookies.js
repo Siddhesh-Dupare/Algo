@@ -9,7 +9,7 @@ export const setAuthCookies = (response, accessToken, refreshToken) => {
 
   response.cookie("accessToken", accessToken, {
     ...cookieOptions,
-    maxAge: 15 * 60 * 1000, // 15 days
+    maxAge: 15 * 60 * 1000, // 15 minutes
   });
 
   response.cookie("refreshToken", refreshToken, {
