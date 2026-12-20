@@ -1,6 +1,9 @@
+import Header from "@/components/pages/header/Header";
+
 export default function Home() {
   return (
     <div>
+      <Header />
       <section className="py-20">
         <div className="container px-4 mx-auto">
           <div className="max-w-2xl mx-auto mb-16 text-center">

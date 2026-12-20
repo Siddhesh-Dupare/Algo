@@ -1,18 +1,9 @@
 "use client";
 
-import { Separator } from "@/components/ui/separator";
-import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+import Link from "next/link";
 
-import SignInForm from "../auth/forms/SignInForm";
-import SignUpForm from "../auth/forms/SignUpForm";
+import { Separator } from "@/components/ui/separator";
+
 import ThemeToggler from "../theme-toggler/ThemeToggler";
 import HeaderNavigation from "./HeaderNavigation";
 
@@ -23,48 +14,8 @@ export default function Header() {
 
       <div className="flex justify-center items-center gap-2">
         <div className="flex gap-4">
-          <Dialog>
-            <DialogTrigger
-              render={
-                <Button
-                  className="cursor-pointer rounded-full"
-                  variant="outline"
-                >
-                  Sign up
-                </Button>
-              }
-            />
-            <DialogContent className="sm:max-w-sm">
-              <DialogHeader>
-                <DialogTitle>Create your account</DialogTitle>
-                <DialogDescription>
-                  Enter your details to create an AlgoLens account.
-                </DialogDescription>
-              </DialogHeader>
-              <SignUpForm />
-            </DialogContent>
-          </Dialog>
-          <Dialog>
-            <DialogTrigger
-              render={
-                <Button
-                  className="cursor-pointer rounded-full"
-                  variant="outline"
-                >
-                  Sign in
-                </Button>
-              }
-            />
-            <DialogContent className="sm:max-w-sm">
-              <DialogHeader>
-                <DialogTitle>Welcome back</DialogTitle>
-                <DialogDescription>
-                  Sign in to your AlgoLens account.
-                </DialogDescription>
-              </DialogHeader>
-              <SignInForm />
-            </DialogContent>
-          </Dialog>
+          <Link href="/api/signup">Sign Up</Link>
+          <Link href="/api/signin">Sign In</Link>
         </div>
         <Separator orientation="vertical" className="h-7 bg-secondary" />
         <ThemeToggler />
