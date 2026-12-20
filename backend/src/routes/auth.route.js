@@ -7,7 +7,7 @@ import {
   signout,
   refresh,
   verifyEmail,
-  resendVerification
+  resendVerification,
 } from "../controller/auth.controller.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 

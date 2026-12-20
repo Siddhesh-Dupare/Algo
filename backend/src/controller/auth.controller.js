@@ -11,10 +11,7 @@ import {
   getRefreshToken,
   verifyRefreshToken,
 } from "../utils/tokens.js";
-import {
-  setAuthCookies,
-  clearAuthCookies,
-} from "../utils/cookies.js";
+import { setAuthCookies, clearAuthCookies } from "../utils/cookies.js";
 import logger from "../logger.js";
 import { sendVerificationEmail } from "../utils/email.js";
 
@@ -102,7 +99,6 @@ export const signup = async (request, response) => {
     const { fullName, email, password } = result.data;
 
     const existingEmail = await User.findOne({ email });
-
     if (existingEmail) {
       return response.status(409).json({
         success: false,
@@ -126,9 +122,11 @@ export const signup = async (request, response) => {
       emailVerificationExpires: verificationExpires,
     });
 
-    sendVerificationEmail(email, verificationToken).catch(
-      logger.error(console.error),
-    );
+    if (process.env.NODE_ENV === "test") {
+      sendVerificationEmail(email, verificationToken).catch(
+        logger.error("Verification email failed: ", console.error),
+      );
+    }
 
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
@@ -186,7 +184,7 @@ export const signin = async (request, response) => {
       });
     }
 
-    if (!request.user?.isVerified) {
+    if (!user.isVerified) {
       return response.status(403).json({
         success: false,
         message: "Email not verified",

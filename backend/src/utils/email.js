@@ -31,10 +31,10 @@ export const sendPasswordResetEmail = async (email, token) => {
   await transporter.sendMain({
     from: process.env.EMAIL_FROM,
     to: email,
-    subject: "Verify your email",
+    subject: "Reset your password",
     html: `
+    <p>Reset your password</p>
     <p>Click to verify: <a href="${verifyUrl}">${verifyUrl}</a></p>
-    <p>Expires in 1 hour.</p>
     `,
   });
 };
