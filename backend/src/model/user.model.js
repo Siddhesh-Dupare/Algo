@@ -36,6 +36,20 @@ const userModel = new mongoose.Schema(
       default: 0,
       select: false,
     },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    emailVerificationToken: {
+      type: String,
+      select: false,
+      default: null,
+    },
+    emailVerificationExpires: {
+      type: Date,
+      select: false,
+      default: null,
+    },
   },
   { timestamps: true },
 );

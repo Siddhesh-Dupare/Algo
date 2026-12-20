@@ -1,4 +1,5 @@
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import "dotenv/config";
 
 export const generateAccessToken = (user) => {
@@ -29,4 +30,16 @@ export const verifyAccessToken = (token) => {
 
 export const verifyRefreshToken = (token) => {
   return jwt.verify(token, process.env.JWT_REFRESH_TOKEN);
+};
+
+export const generateVerificationToken = () => {
+  return crypto.randomBytes(32).toString("hex");
+};
+
+export const hashToken = (token) => {
+  return crypto.createHash("sha256").update(token).digest("hex");
+};
+
+export const getRefreshToken = (request) => {
+  return request.cookies?.refreshToken;
 };

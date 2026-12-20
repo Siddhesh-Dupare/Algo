@@ -142,7 +142,7 @@ describe("signup api", () => {
         password: "Anthony@12345",
       });
 
-    expect(response).to.have.status(200);
+    expect(response).to.have.status(201);
     expect(response.body.success).to.equal(true);
     expect(response.body.data.fullName).to.equal("Anthony Salace");
     expect(response.body.data.email).to.equal("anthony@gmail.com");

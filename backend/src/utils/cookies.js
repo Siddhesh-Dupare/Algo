@@ -22,7 +22,3 @@ export const clearAuthCookies = (response) => {
   response.clearCookie("accessToken", { path: "/" });
   response.clearCookie("refreshToken", { path: "/" });
 };
-
-export const getRefreshToken = (request) => {
-  return request.cookies?.refreshToken;
-};

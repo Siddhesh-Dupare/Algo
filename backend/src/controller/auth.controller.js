@@ -6,14 +6,17 @@ import { signupSchema, signinSchema } from "../schema/auth.schema.js";
 import {
   generateAccessToken,
   generateRefreshToken,
+  generateVerificationToken,
+  hashToken,
+  getRefreshToken,
   verifyRefreshToken,
 } from "../utils/tokens.js";
 import {
   setAuthCookies,
-  getRefreshToken,
   clearAuthCookies,
 } from "../utils/cookies.js";
 import logger from "../logger.js";
+import { sendVerificationEmail } from "../utils/email.js";
 
 export const refresh = async (request, response) => {
   try {
@@ -109,12 +112,23 @@ export const signup = async (request, response) => {
 
     const hashedPassword = await bcrypt.hash(password, 12);
 
+    const verificationToken = generateVerificationToken();
+    const hashedVerificationToken = hashToken(verificationToken);
+    const verificationExpires = Date.now() + 60 * 60 * 1000; // 1 hour
+
     const user = await User.create({
       fullName,
       email,
       password: hashedPassword,
       role: "user",
+      isVerified: false,
+      emailVerificationToken: hashedVerificationToken,
+      emailVerificationExpires: verificationExpires,
     });
+
+    sendVerificationEmail(email, verificationToken).catch(
+      logger.error(console.error),
+    );
 
     const accessToken = generateAccessToken(user);
     const refreshToken = generateRefreshToken(user);
@@ -122,9 +136,9 @@ export const signup = async (request, response) => {
     await user.save();
     setAuthCookies(response, accessToken, refreshToken);
 
-    response.status(200).json({
+    response.status(201).json({
       success: true,
-      message: "Account created",
+      message: "Account created. Verification email sent",
       data: {
         id: user._id,
         fullName: user.fullName,
@@ -169,6 +183,13 @@ export const signin = async (request, response) => {
       return response.status(401).json({
         success: false,
         message: "Invalid password",
+      });
+    }
+
+    if (!request.user?.isVerified) {
+      return response.status(403).json({
+        success: false,
+        message: "Email not verified",
       });
     }
 
@@ -247,6 +268,79 @@ export const getProfile = async (request, response) => {
     });
   } catch (error) {
     logger.error(`Failed to get profile ${error}`);
+
+    return response.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
+export const verifyEmail = async (request, response) => {
+  try {
+    const { token } = request.query;
+    if (!token) {
+      return response.status(400).json({
+        success: false,
+        message: "Token required",
+      });
+    }
+
+    const hashedToken = hashToken(token);
+    const user = await User.findOne({
+      emailVerificationToken: hashedToken,
+      emailVerificationExpires: { $gt: Date.now() },
+    });
+
+    if (!user) {
+      return response.status(400).json({
+        success: false,
+        message: "Invalid or expired token",
+      });
+    }
+
+    ((user.isVerified = true), (user.emailVerificationToken = null));
+    user.emailVerificationExpires = null;
+    await user.save();
+
+    return response.status(200).json({
+      success: true,
+      message: "Email verified successfully",
+    });
+  } catch (error) {
+    logger.error(`Email verification failed ${error}`);
+
+    return response.status(500).json({
+      success: false,
+      message: "Internal server failed",
+    });
+  }
+};
+
+export const resendVerification = async (request, response) => {
+  try {
+    const { email } = request.body;
+    const user = await User.findOne({ email });
+
+    if (!user || user.isVerified) {
+      return response.status(400).json({
+        success: false,
+        message: "Invalid request",
+      });
+    }
+
+    const verificationToken = generateVerificationToken();
+    user.emailVerificationToken = hashToken(verificationToken);
+    user.emailVerificationExpires = Date.now() + 60 * 60 * 1000;
+
+    await sendVerificationEmail(email, verificationToken);
+
+    return response.status(200).json({
+      success: true,
+      message: "Verification email send",
+    });
+  } catch (error) {
+    logger.error(`Failed to sent verification email ${error}`);
 
     return response.status(500).json({
       success: false,
