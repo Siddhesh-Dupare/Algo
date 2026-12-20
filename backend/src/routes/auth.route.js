@@ -8,6 +8,8 @@ import {
   refresh,
   verifyEmail,
   resendVerification,
+  googleAuth,
+  googleCallbackAuth,
 } from "../controller/auth.controller.js";
 import { authenticateToken } from "../middleware/auth.middleware.js";
 
@@ -20,5 +22,7 @@ router.post("/logout", signout);
 router.get("/verify-email", verifyEmail);
 router.post("/resend-verification", resendVerification);
 router.get("/profile", authenticateToken, getProfile);
+router.get("/google", googleAuth);
+router.get("/google/callback", googleCallbackAuth);
 
 export default router;

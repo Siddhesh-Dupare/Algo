@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import Link from "next/link";
 
@@ -15,14 +15,13 @@ import AuthLayout from "../layout";
 import { Button } from "@/components/ui/button";
 
 export default function SignUp() {
-
   const form = useForm<z.infer<typeof signupSchema>>({
     resolver: zodResolver(signupSchema),
     defaultValues: {
       fullName: "",
       email: "",
-      password: ""
-    }
+      password: "",
+    },
   });
 
   function onSubmit(data: z.infer<typeof signupSchema>) {
@@ -44,7 +43,7 @@ export default function SignUp() {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <Input
-                className="py-6 rounded-md"
+                  className="py-6 rounded-md"
                   {...field}
                   id="signup-form-fullName"
                   aria-invalid={fieldState.invalid}
@@ -63,7 +62,7 @@ export default function SignUp() {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <Input
-                className="py-6 rounded-md"
+                  className="py-6 rounded-md"
                   {...field}
                   id="signup-form-email"
                   aria-invalid={fieldState.invalid}
@@ -82,7 +81,7 @@ export default function SignUp() {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <Input
-                className="py-6 rounded-md"
+                  className="py-6 rounded-md"
                   {...field}
                   id="signup-form-password"
                   aria-invalid={fieldState.invalid}
@@ -97,7 +96,11 @@ export default function SignUp() {
         </FieldGroup>
       </form>
 
-      <Button className="rounded-full py-6 w-full" type="submit" form="signup-form">
+      <Button
+        className="rounded-full py-6 w-full"
+        type="submit"
+        form="signup-form"
+      >
         Log In
       </Button>
 

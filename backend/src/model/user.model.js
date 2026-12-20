@@ -14,9 +14,16 @@ const userModel = new mongoose.Schema(
       lowercase: true,
       trim: true,
     },
+    authProvider: {
+      type: String,
+      enum: ['local', 'google', 'github'],
+      default: 'local',
+    },
     password: {
       type: String,
-      required: true,
+      required: function () {
+        return this.authProvider === 'local';
+      },
       select: false,
       minLength: 8,
     },

@@ -47,7 +47,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-
           <main className="min-h-0 flex-1 overflow-auto">{children}</main>
         </ThemeProvider>
       </body>

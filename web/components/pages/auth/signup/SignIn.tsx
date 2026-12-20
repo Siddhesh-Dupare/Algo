@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -17,8 +17,8 @@ export default function SignIn() {
     resolver: zodResolver(signinSchema),
     defaultValues: {
       email: "",
-      password: ""
-    }
+      password: "",
+    },
   });
 
   function onSubmit(data: z.infer<typeof signinSchema>) {
@@ -29,7 +29,7 @@ export default function SignIn() {
     <AuthLayout
       formTitle="Sign In"
       formName="Create Account"
-      formDescription="Don&apos;t"
+      formDescription="Don't"
       navLink="/api/signup"
     >
       <form id="signin-form" onSubmit={form.handleSubmit(onSubmit)}>
@@ -74,7 +74,11 @@ export default function SignIn() {
         </FieldGroup>
       </form>
 
-      <Button className="rounded-full py-6 w-full" type="submit" form="signin-form">
+      <Button
+        className="rounded-full py-6 w-full"
+        type="submit"
+        form="signin-form"
+      >
         Create Account
       </Button>
     </AuthLayout>

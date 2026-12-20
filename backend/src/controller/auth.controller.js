@@ -346,3 +346,86 @@ export const resendVerification = async (request, response) => {
     });
   }
 };
+
+export const googleAuth = async (request, response) => {
+  const params = new URLSearchParams({
+    client_id: process.env.GOOGLE_CLIENT_ID,
+    redirect_uri: process.env.REDIRECT_URI,
+    response_type: "code",
+    scope: "openid email profile",
+    prompt: "select_account",
+  });
+
+  response.redirect(
+    `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`,
+  );
+};
+
+export const googleCallbackAuth = async (request, response) => {
+  const { code } = request.query;
+
+  if (!code) {
+    return response.redirect("http://localhost:3000/login?error=no_code");
+  }
+
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        code,
+        client_id: process.env.GOOGLE_CLIENT_ID,
+        client_secret: process.env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: process.env.REDIRECT_URI,
+        grant_type: "authorization_code",
+      }),
+    });
+
+    const tokenData = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenData.access_token) {
+      throw new Error(
+        `Google token exchange failed (${tokenResponse.status}): ${
+          tokenData.error_description ?? tokenData.error ?? "no access token"
+        }`,
+      );
+    }
+
+    const userResponse = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+      headers: {
+        Authorization: `Bearer ${tokenData.access_token}`,
+      },
+    });
+
+    const googleUser = await userResponse.json();
+    if (!userResponse.ok || !googleUser.email || !googleUser.name || googleUser.verified_email !== true) {
+      throw new Error(`Google user-info request failed (${userResponse.status})`);
+    }
+
+    let user = await User.findOne({ email: googleUser.email });
+
+    if (!user) {
+      user = await User.create({
+        fullName: googleUser.name,
+        email: googleUser.email,
+        authProvider: "google",
+        isVerified: true,
+      });
+    }
+
+    logger.info("The function after user came here");
+
+    const accessToken = generateAccessToken(user);
+    const refreshToken = generateRefreshToken(user);
+    user.refreshToken = await bcrypt.hash(refreshToken, 12);
+    await user.save();
+    setAuthCookies(response, accessToken, refreshToken);
+
+    response.redirect(`http://localhost:3000/dashboard`);
+  } catch (error) {
+    logger.error(`Google OAuth Failed ${error}`);
+
+    response.redirect(`http://localhost:3000/login?error=oauth_failed`);
+  }
+};

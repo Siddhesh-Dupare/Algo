@@ -45,7 +45,7 @@ export default function Uploader({ onAnimationGenerated }: UploaderProps) {
       }
 
       const response = await fetch("http://localhost:5000/api/generate", {
-        method: 'POST',
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
@@ -91,11 +91,14 @@ export default function Uploader({ onAnimationGenerated }: UploaderProps) {
           </EmptyMedia>
           <EmptyTitle>Upload code file</EmptyTitle>
           <EmptyDescription>
-          {file ? (
-            <p>{file.name}</p>
-          ) : (
-            <p>Select only code file extensions such as {codeExtensions.join(", ")}</p>
-          )}
+            {file ? (
+              <p>{file.name}</p>
+            ) : (
+              <p>
+                Select only code file extensions such as{" "}
+                {codeExtensions.join(", ")}
+              </p>
+            )}
           </EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
@@ -115,25 +118,26 @@ export default function Uploader({ onAnimationGenerated }: UploaderProps) {
                   disabled={isGenerating}
                 />
               </label>
-            } />
+            }
+          />
 
-            {file && (
-              <Button
-                type="button"
-                size="sm"
-                onClick={handleFileUpload}
-                disabled={isGenerating}
-              >
-                {isGenerating ? (
-                  <>
-                    <LoaderCircle className="animate-spin" />
-                    Generating...
-                  </>
-                ) : (
-                  "Generate JSON"
-                )}
-              </Button>
-            )}
+          {file && (
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleFileUpload}
+              disabled={isGenerating}
+            >
+              {isGenerating ? (
+                <>
+                  <LoaderCircle className="animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                "Generate JSON"
+              )}
+            </Button>
+          )}
         </EmptyContent>
       </Empty>
       {status && (
