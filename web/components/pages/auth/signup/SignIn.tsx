@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
@@ -81,6 +83,10 @@ export default function SignIn() {
       >
         Create Account
       </Button>
+
+      <Link className="underline" href="/forgot-password">
+        Forgot Password?
+      </Link>
     </AuthLayout>
   );
 }
