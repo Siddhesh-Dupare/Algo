@@ -1,16 +1,14 @@
-#pragma once 
-#include <nlohmann/json.hpp>
-#include <string_view>
-#include <fstream>
-#include <SDL3/SDL.h>
+#pragma once
 
-using json = nlohmann::ordered_json;
+#include <vector>
+#include "./schema/Schema.h"
 
 class JsonManager {
 public:
   bool loadJson();
-  void showAll();
-  
+  const std::vector<TraceFrame>& frames() const { return frames_; }
+
 private:
-  json traceData;
+  std::vector<TraceFrame> frames_;
+  bool loaded_ = false;
 };
