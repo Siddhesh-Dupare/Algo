@@ -1,0 +1,424 @@
+[
+  {
+    "step": 0,
+    "line": 2,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]"
+    }
+  },
+  {
+    "step": 1,
+    "line": 3,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "seen": "{}"
+    }
+  },
+  {
+    "step": 2,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "seen": "{}",
+      "unique_arr": "[]"
+    }
+  },
+  {
+    "step": 3,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{}",
+      "unique_arr": "[]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 0,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=4, seen={}]"
+  },
+  {
+    "step": 4,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{}",
+      "unique_arr": "[]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 0,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 5,
+    "line": 8,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{4}",
+      "unique_arr": "[]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 0,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 6,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{4}",
+      "unique_arr": "[4]"
+    }
+  },
+  {
+    "step": 7,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{4}",
+      "unique_arr": "[4]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 1,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=2, seen={4}]"
+  },
+  {
+    "step": 8,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{4}",
+      "unique_arr": "[4]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 1,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 9,
+    "line": 8,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{2, 4}",
+      "unique_arr": "[4]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 1,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 10,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{2, 4}",
+      "unique_arr": "[4, 2]"
+    }
+  },
+  {
+    "step": 11,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{2, 4}",
+      "unique_arr": "[4, 2]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 2,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=7, seen={2, 4}]"
+  },
+  {
+    "step": 12,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{2, 4}",
+      "unique_arr": "[4, 2]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 2,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 13,
+    "line": 8,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 2,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 14,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    }
+  },
+  {
+    "step": 15,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 3,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=2, seen={2, 4, 7}]"
+  },
+  {
+    "step": 16,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "2",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    }
+  },
+  {
+    "step": 17,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 4,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=4, seen={2, 4, 7}]"
+  },
+  {
+    "step": 18,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "4",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    }
+  },
+  {
+    "step": 19,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "9",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 5,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=9, seen={2, 4, 7}]"
+  },
+  {
+    "step": 20,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "9",
+      "seen": "{2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 5,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 21,
+    "line": 8,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "9",
+      "seen": "{9, 2, 4, 7}",
+      "unique_arr": "[4, 2, 7]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 5,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 22,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "9",
+      "seen": "{9, 2, 4, 7}",
+      "unique_arr": "[4, 2, 7, 9]"
+    }
+  },
+  {
+    "step": 23,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "1",
+      "seen": "{9, 2, 4, 7}",
+      "unique_arr": "[4, 2, 7, 9]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 6,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=1, seen={9, 2, 4, 7}]"
+  },
+  {
+    "step": 24,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "1",
+      "seen": "{9, 2, 4, 7}",
+      "unique_arr": "[4, 2, 7, 9]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 6,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 25,
+    "line": 8,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "1",
+      "seen": "{1, 2, 4, 7, 9}",
+      "unique_arr": "[4, 2, 7, 9]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 6,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 26,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "1",
+      "seen": "{1, 2, 4, 7, 9}",
+      "unique_arr": "[4, 2, 7, 9, 1]"
+    }
+  },
+  {
+    "step": 27,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{1, 2, 4, 7, 9}",
+      "unique_arr": "[4, 2, 7, 9, 1]"
+    },
+    "highlight": {
+      "name": "arr",
+      "index": 7,
+      "variable": "num"
+    },
+    "condition": "num not in seen [num=7, seen={1, 2, 4, 7, 9}]"
+  },
+  {
+    "step": 28,
+    "line": 5,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{1, 2, 4, 7, 9}",
+      "unique_arr": "[4, 2, 7, 9, 1]"
+    }
+  },
+  {
+    "step": 29,
+    "line": 10,
+    "function": "<module>",
+    "locals": {
+      "arr": "[4, 2, 7, 2, 4, 9, 1, 7]",
+      "num": "7",
+      "seen": "{1, 2, 4, 7, 9}",
+      "unique_arr": "[4, 2, 7, 9, 1]"
+    }
+  }
+]

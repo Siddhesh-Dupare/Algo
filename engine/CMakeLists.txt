@@ -1,35 +1,20 @@
-cmake_minimum_required(VERSION 3.20)
-project(AlgoLens LANGUAGES CXX C)
+cmake_minimum_required(VERSION 4.3.0)
+project(engine LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-include(FetchContent)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIGURATION>")
 
-set(SDL_TESTS OFF CACHE BOOL "" FORCE)
-set(SDL_EXAMPLES OFF CACHE BOOL "" FORCE)
-set(SDLTTF_VENDORED ON CACHE BOOL "" FORCE)
-set(SDLTTF_SAMPLES OFF CACHE BOOL "" FORCE)
-
-if(EMSCRIPTEN)
-  set(SDL_SHARED OFF CACHE BOOL "" FORCE)
-  set(SDL_STATIC ON CACHE BOOL "" FORCE)
-  set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
-endif()
+include (FetchContent)
 
 FetchContent_Declare(
   SDL3
-  GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-  GIT_TAG release-3.4.20
+  GIT_REPOSITORY git@github.com:libsdl-org/SDL.git
+  GIT_TAG release-3.4.22
   GIT_SHALLOW TRUE
-)
-
-FetchContent_Declare(
-  SDL3_ttf
-  GIT_REPOSITORY https://github.com/libsdl-org/SDL_ttf.git
-  GIT_TAG release-3.2.2
-  GIT_SHALLOW TRUE
-  GIT_SUBMODULES_RECURSE TRUE
+  EXCLUDE_FROM_ALL
 )
 
 FetchContent_Declare(
@@ -37,94 +22,27 @@ FetchContent_Declare(
   URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
 )
 
-FetchContent_Declare(
-  Catch2
-  GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-  GIT_TAG v3.16.1
-)
+FetchContent_MakeAvailable(SDL3)
+FetchContent_MakeAvailable(json)
 
-if(EMSCRIPTEN)
-  FetchContent_MakeAvailable(SDL3 SDL3_ttf json)
-else()
-  FetchContent_MakeAvailable(SDL3 SDL3_ttf json Catch2)
-endif()
-
-add_executable(game
+add_executable(engine WIN32
   main.cpp
   src/App.cpp
-  src/components/render/Playback.cpp
-  src/components/render/FrameRenderer.cpp
-  src/components/json/JsonManager.cpp
-  src/components/objects/square/Square.cpp
-  src/components/text/Text.cpp
+  src/json/JsonManager.cpp
+  src/shapes/square/Square.cpp
+  src/components/array/Array.cpp
 )
 
-target_link_libraries(game PRIVATE
+set(TRACE_JSON "${CMAKE_CURRENT_SOURCE_DIR}/src/json/trace.json")
+set_property(TARGET engine APPEND PROPERTY LINK_DEPENDS "${TRACE_JSON}")
+
+target_link_libraries(engine PRIVATE
   SDL3::SDL3
-  SDL3_ttf::SDL3_ttf
   nlohmann_json::nlohmann_json
 )
 
-if(EMSCRIPTEN)
-  set(ENGINE_WEB_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../web/public/engine")
-  file(MAKE_DIRECTORY "${ENGINE_WEB_OUTPUT_DIR}")
-
-  target_compile_options(game PRIVATE "-fexceptions")
-
-  set_target_properties(game PROPERTIES
-    OUTPUT_NAME "algolens-engine"
-    RUNTIME_OUTPUT_DIRECTORY "${ENGINE_WEB_OUTPUT_DIR}"
-    SUFFIX ".html"
-  )
-  set_property(TARGET game APPEND PROPERTY LINK_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/web_shell.html"
-  )
-
-  target_compile_definitions(game PRIVATE
-    CONFIG_PATH="/src/components/json/config.json"
-    FONT_DIR="/assets/fonts"
-  )
-
-  target_link_options(game PRIVATE
-    "-fexceptions"
-    "--shell-file=${CMAKE_CURRENT_SOURCE_DIR}/web_shell.html"
-    "-sALLOW_MEMORY_GROWTH=1"
-    "-sENVIRONMENT=web"
-    "-sFORCE_FILESYSTEM=1"
-    "-sEXIT_RUNTIME=0"
-    "-sEXPORTED_RUNTIME_METHODS=ccall"
-    "SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/assets@/assets"
-  )
-else()
-  # Absolute paths baked in at build time so the game works from any directory.
-  target_compile_definitions(game PRIVATE
-    CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
-    FONT_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets/fonts"
-  )
-
-  # Copy assets next to the executable at every configure (fonts etc.).
-  file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/assets" DESTINATION "${CMAKE_BINARY_DIR}")
-
-  # Copy config.json next to the executable so runtime can find it.
-  add_custom_command(TARGET game POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E make_directory
-        "$<TARGET_FILE_DIR:game>/src/components/json"
-    COMMAND ${CMAKE_COMMAND} -E copy
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
-        "$<TARGET_FILE_DIR:game>/src/components/json/config.json"
-    COMMENT "Copying config.json to build output directory"
-  )
-
-  # Testing framework
-  add_executable(test
-    tests/test.cpp
-    src/components/json/JsonManager.cpp
-  )
-  target_link_libraries(test PRIVATE
-    Catch2::Catch2WithMain
-    nlohmann_json::nlohmann_json
-  )
-  target_compile_definitions(test PRIVATE
-    CONFIG_PATH="${CMAKE_CURRENT_SOURCE_DIR}/src/components/json/config.json"
-  )
-endif()
+add_custom_command(TARGET engine POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_if_different
+  "${CMAKE_CURRENT_SOURCE_DIR}/src/json/trace.json"
+  "$<TARGET_FILE_DIR:engine>/trace.json"
+)

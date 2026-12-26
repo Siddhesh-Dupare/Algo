@@ -1,0 +1,50 @@
+[
+  {
+    "step": 0,
+    "line": 2,
+    "function": "<module>",
+    "locals": {
+      "scores": "{'Alice': 90, 'Bob': 85}"
+    }
+  },
+  {
+    "step": 1,
+    "line": 3,
+    "function": "<module>",
+    "locals": {
+      "name": "'Alice'",
+      "score": "90",
+      "scores": "{'Alice': 90, 'Bob': 85}"
+    }
+  },
+  {
+    "step": 2,
+    "line": 2,
+    "function": "<module>",
+    "locals": {
+      "name": "'Alice'",
+      "score": "90",
+      "scores": "{'Alice': 90, 'Bob': 85}"
+    }
+  },
+  {
+    "step": 3,
+    "line": 3,
+    "function": "<module>",
+    "locals": {
+      "name": "'Bob'",
+      "score": "85",
+      "scores": "{'Alice': 90, 'Bob': 85}"
+    }
+  },
+  {
+    "step": 4,
+    "line": 2,
+    "function": "<module>",
+    "locals": {
+      "name": "'Bob'",
+      "score": "85",
+      "scores": "{'Alice': 90, 'Bob': 85}"
+    }
+  }
+]

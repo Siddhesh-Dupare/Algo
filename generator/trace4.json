@@ -1,0 +1,27 @@
+[
+  {
+    "step": 0,
+    "line": 6,
+    "function": "<module>",
+    "locals": {
+      "nums": "[3, 2, 4, 5, 1]"
+    }
+  },
+  {
+    "step": 1,
+    "line": 3,
+    "function": "findLargest",
+    "locals": {
+      "nums": "[3, 2, 4, 5, 1]"
+    }
+  },
+  {
+    "step": 2,
+    "line": 7,
+    "function": "<module>",
+    "locals": {
+      "largest": "5",
+      "nums": "[3, 2, 4, 5, 1]"
+    }
+  }
+]

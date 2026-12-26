@@ -1,0 +1,71 @@
+{
+  "pattern": "Sliding Window",
+  "input": {
+    "input_1": {
+      "type": "String",
+      "name": "s",
+      "value": "a, b, c, a, b, c, b, b"
+    }
+  },
+  "user-variables": {
+    "var_1": {
+      "type": "int",
+      "name": "left",
+      "value": 0
+    },
+    "var_2": {
+      "pattern": "unordred_map",
+      "type": "<char, int>",
+      "name": "window"
+    },
+    "var_3": {
+      "type": "int",
+      "name": "longest",
+      "value": 0
+    }
+  },
+  "visualization": {
+    "loop_1": {
+      "highlight": {
+        "name": "s",
+        "index": 0
+      },
+      "arrow": {
+        "from": {
+          "name": "s",
+          "index": 0
+        },
+        "to": {
+          "name": "window",
+          "index": 0
+        }
+      },
+      "change_value": {
+        "change_1": {
+          "name": "window",
+          "key": "a",
+          "value": 0
+        },
+        "change_2": {
+          "name": "longest",
+          "value": 1
+        }
+      }
+    },
+    "loop_2": {
+      "highlight": {
+        "name": "s",
+        "index": 1
+      },
+      "arrow": {
+        "from": {
+          "name": "s",
+          "index": 1
+        },
+        "to": {
+
+        }
+      }
+    }
+  }
+}

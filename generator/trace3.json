@@ -1,0 +1,381 @@
+[
+  {
+    "step": 0,
+    "line": 13,
+    "function": "<module>",
+    "locals": {
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      }
+    }
+  },
+  {
+    "step": 1,
+    "line": 14,
+    "function": "<module>",
+    "locals": {
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    }
+  },
+  {
+    "step": 2,
+    "line": 3,
+    "function": "twoSum",
+    "locals": {
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    }
+  },
+  {
+    "step": 3,
+    "line": 4,
+    "function": "twoSum",
+    "locals": {
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "storage": {
+        "type": "dict",
+        "value": {}
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    }
+  },
+  {
+    "step": 4,
+    "line": 5,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 0
+      },
+      "num": {
+        "type": "int",
+        "value": 2
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "storage": {
+        "type": "dict",
+        "value": {}
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 0,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 5,
+    "line": 6,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 0
+      },
+      "num": {
+        "type": "int",
+        "value": 2
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 7
+      },
+      "storage": {
+        "type": "dict",
+        "value": {}
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 0,
+      "variable": "num"
+    },
+    "condition": {
+      "expression": "required in storage",
+      "result": false
+    }
+  },
+  {
+    "step": 6,
+    "line": 8,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 0
+      },
+      "num": {
+        "type": "int",
+        "value": 2
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 7
+      },
+      "storage": {
+        "type": "dict",
+        "value": {}
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 0,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 7,
+    "line": 4,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 0
+      },
+      "num": {
+        "type": "int",
+        "value": 2
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 7
+      },
+      "storage": {
+        "type": "dict",
+        "value": {
+          "2": 0
+        }
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 0,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 8,
+    "line": 5,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 1
+      },
+      "num": {
+        "type": "int",
+        "value": 7
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 7
+      },
+      "storage": {
+        "type": "dict",
+        "value": {
+          "2": 0
+        }
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 1,
+      "variable": "num"
+    }
+  },
+  {
+    "step": 9,
+    "line": 6,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 1
+      },
+      "num": {
+        "type": "int",
+        "value": 7
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 2
+      },
+      "storage": {
+        "type": "dict",
+        "value": {
+          "2": 0
+        }
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 1,
+      "variable": "num"
+    },
+    "condition": {
+      "expression": "required in storage",
+      "result": true
+    }
+  },
+  {
+    "step": 10,
+    "line": 7,
+    "function": "twoSum",
+    "locals": {
+      "i": {
+        "type": "int",
+        "value": 1
+      },
+      "num": {
+        "type": "int",
+        "value": 7
+      },
+      "nums": {
+        "type": "array",
+        "value": [
+          2,
+          7,
+          11,
+          15
+        ]
+      },
+      "required": {
+        "type": "int",
+        "value": 2
+      },
+      "storage": {
+        "type": "dict",
+        "value": {
+          "2": 0
+        }
+      },
+      "target": {
+        "type": "int",
+        "value": 9
+      }
+    },
+    "highlight": {
+      "collection": "nums",
+      "index": 1,
+      "variable": "num"
+    }
+  }
+]
