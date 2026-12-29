@@ -3,7 +3,7 @@
 
 class Square {
 public: 
-  void create(SDL_Renderer* m_renderer, double x, double y, double width, double height);
+  void create(SDL_Renderer* m_renderer, float x, float y, float width, float height);
 private:
   SDL_FRect m_rect;
 };

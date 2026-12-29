@@ -23,6 +23,20 @@ bool App::init() {
     return false;
   }
 
+  if (!TTF_Init()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to initialize true type fonts TTF_Error: %s", SDL_GetError());
+    return false;
+  }
+
+  TTF_TextEngine* engine = TTF_CreateRendererTextEngine(m_renderer);
+  if (!engine) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to create text engine %s", SDL_GetError());
+    return false;
+  }
+
+  labels.emplace_back(engine, "Frame 1");
+  labels.emplace_back(engine, "Frame 2");
+
   return true;
 }
 
@@ -30,7 +44,18 @@ void App::render() {
   SDL_SetRenderDrawColor(m_renderer, 0x00, 0x00, 0x00, 0x00);
   SDL_RenderClear(m_renderer);
 
-  array.create(m_renderer, 4.0f);
+  const auto& frames = jsonManager.frames();
+  if (!frames.empty()) {
+    for (const auto& local : frames[0].locals) {
+      if (local.type == "array" && local.value.is_array()) {
+        array.create(m_renderer, local.value);
+        break;
+      }
+    }
+  }
+
+  labels[0].draw(200.0f, 200.0f);
+  labels[1].draw(300.0f, 300.0f);
 
   SDL_RenderPresent(m_renderer);
 }

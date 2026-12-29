@@ -2,6 +2,9 @@
 #include <SDL3/SDL.h>
 #include "./json/JsonManager.h"
 #include "./components/array/Array.h"
+#include "./components/text/Text.h"
+#include <vector>
+#include <SDL3_ttf/SDL_ttf.h>
 
 constexpr int SCREEN_WIDTH = 640;
 constexpr int SCREEN_HEIGHT = 480;
@@ -23,4 +26,6 @@ private:
  JsonManager jsonManager;
 
  Array array;
+
+ std::vector<Text> labels;
 };
