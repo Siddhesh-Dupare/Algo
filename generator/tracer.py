@@ -9,16 +9,23 @@ from languages.python_tracer import PythonTracer
 def compact_frames(frames: list[dict]) -> list[dict]:
     compacted = []
     previous_locals = {}
+    visible_locals = set()
 
     for frame in frames:
         current_locals = frame.get("locals", {})
+        highlight = frame.get("highlight")
+        highlighted_variables = (
+            set(highlight.get("variables", {})) if highlight is not None else set()
+        )
         changes = {
             name: value
             for name, value in current_locals.items()
-            if previous_locals.get(name) != value
+            if name not in highlighted_variables
+            and previous_locals.get(name) != value
         }
-        removed = sorted(previous_locals.keys() - current_locals.keys())
-        highlight = frame.get("highlight")
+        visible_locals.update(changes)
+        removed = sorted(visible_locals - current_locals.keys())
+        visible_locals.difference_update(removed)
         condition = frame.get("condition")
 
         if not changes and not removed and highlight is None and condition is None:
@@ -36,10 +43,14 @@ def compact_frames(frames: list[dict]) -> list[dict]:
 
         if highlight is not None:
             highlight_text = (
-                f"Inspect {highlight['collection']}[{highlight['index']}]"
+                f"Inspect {highlight['iterable']}[{highlight['index']}]"
             )
-            if highlight.get("variable"):
-                highlight_text += f" ({highlight['variable']})"
+            if highlighted_variables:
+                details = ", ".join(
+                    f"{name}={value['value']}"
+                    for name, value in highlight["variables"].items()
+                )
+                highlight_text += f" ({details})"
             description_parts.append(highlight_text)
 
         if condition is not None:

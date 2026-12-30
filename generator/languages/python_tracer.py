@@ -84,7 +84,7 @@ class PythonTracer:
     def _indexed_iterables(
         source_text: str,
     ) -> list[
-        tuple[int, int, str, str, int, int | None, bool, str | None, bool, bool]
+        tuple[int, int, str, str, int, int | None, bool, tuple[str, ...], bool]
     ]:
         tree = ast.parse(source_text)
         indexed_iterables = []
@@ -98,9 +98,8 @@ class PythonTracer:
             start_index = 0
             iteration_line = None
             inferred_index = False
-            element_variable = None
+            loop_variables = ()
             range_iterator = False
-            mapping_items = False
 
             if (
                 isinstance(node.iter, ast.Call)
@@ -113,10 +112,25 @@ class PythonTracer:
             ):
                 index_name = node.target.elts[0].id
                 iterable_name = node.iter.func.value.id
-                element_variable = index_name
+                loop_variables = tuple(
+                    target.id
+                    for target in node.target.elts
+                    if isinstance(target, ast.Name)
+                )
                 iteration_line = node.body[0].lineno if node.body else None
                 inferred_index = True
-                mapping_items = True
+            elif (
+                isinstance(node.iter, ast.Call)
+                and isinstance(node.iter.func, ast.Attribute)
+                and node.iter.func.attr in {"keys", "values"}
+                and isinstance(node.iter.func.value, ast.Name)
+                and isinstance(node.target, ast.Name)
+            ):
+                index_name = node.target.id
+                iterable_name = node.iter.func.value.id
+                loop_variables = (node.target.id,)
+                iteration_line = node.body[0].lineno if node.body else None
+                inferred_index = True
             elif (
                 isinstance(node.iter, ast.Call)
                 and isinstance(node.iter.func, ast.Name)
@@ -129,8 +143,11 @@ class PythonTracer:
             ):
                 index_name = node.target.elts[0].id
                 iterable_name = node.iter.args[0].id
-                if isinstance(node.target.elts[1], ast.Name):
-                    element_variable = node.target.elts[1].id
+                loop_variables = tuple(
+                    target.id
+                    for target in node.target.elts
+                    if isinstance(target, ast.Name)
+                )
                 start_arg = node.iter.args[1] if len(node.iter.args) > 1 else None
                 if start_arg is None:
                     start_arg = next(
@@ -161,18 +178,34 @@ class PythonTracer:
                     ):
                         index_name = node.target.id
                         iterable_name = argument.args[0].id
+                        loop_variables = (node.target.id,)
                         break
                 if index_name is None:
                     index_name = node.target.id
                     iterable_name = ast.unparse(node.iter)
-                    element_variable = node.target.id
-                    range_iterator = True
+                    loop_variables = (node.target.id,)
+                    indexed_name = next(
+                        (
+                            subscript.value.id
+                            for statement in node.body
+                            for subscript in ast.walk(statement)
+                            if isinstance(subscript, ast.Subscript)
+                            and isinstance(subscript.value, ast.Name)
+                            and isinstance(subscript.slice, ast.Name)
+                            and subscript.slice.id == index_name
+                        ),
+                        None,
+                    )
+                    if indexed_name is not None:
+                        iterable_name = indexed_name
+                    else:
+                        range_iterator = True
             elif isinstance(node.target, ast.Name) and isinstance(
                 node.iter, ast.Name
             ):
                 index_name = node.target.id
                 iterable_name = node.iter.id
-                element_variable = node.target.id
+                loop_variables = (node.target.id,)
                 iteration_line = node.body[0].lineno if node.body else None
                 inferred_index = True
 
@@ -193,9 +226,8 @@ class PythonTracer:
                         start_index,
                         iteration_line,
                         inferred_index,
-                        element_variable,
+                        loop_variables,
                         range_iterator,
-                        mapping_items,
                     )
                 )
 
@@ -222,7 +254,6 @@ class PythonTracer:
                 _,
                 iteration_line,
                 inferred_index,
-                _,
                 _,
                 _,
             ) in indexed_iterables
@@ -326,9 +357,8 @@ class PythonTracer:
                         offset,
                         iteration_line,
                         inferred_index,
-                        element_variable,
+                        loop_variables,
                         range_iterator,
-                        mapping_items,
                     ) in reversed(indexed_iterables):
                         if (
                             current_line is None
@@ -349,10 +379,7 @@ class PythonTracer:
                                 continue
                         elif inferred_index:
                             collection_value = locals_map[iterable_name].lstrip()
-                            valid_collection = (
-                                ("[", "(", "{") if mapping_items else ("[", "(")
-                            )
-                            if not collection_value.startswith(valid_collection):
+                            if not collection_value.startswith(("[", "(", "{")):
                                 continue
                             if current_line < iteration_line:
                                 continue
@@ -373,11 +400,14 @@ class PythonTracer:
                             continue
 
                         frame_record["highlight"] = {
-                            "collection": iterable_name,
+                            "iterable": iterable_name,
                             "index": highlight_index,
+                            "variables": {
+                                name: self._typed_value(locals_map[name])
+                                for name in loop_variables
+                                if name in locals_map
+                            },
                         }
-                        if element_variable is not None:
-                            frame_record["highlight"]["variable"] = element_variable
                         break
 
                     condition = if_conditions.get(current_line)

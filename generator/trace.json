@@ -58,18 +58,18 @@
   },
   {
     "step": 4,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 1
-      }
-    },
-    "description": "Initialize i = 1; Inspect range(1, n)[1] (i); arr[i] == arr[i - 1] -> true",
+    "changes": {},
+    "description": "Inspect arr[1] (i=1); arr[i] == arr[i - 1] -> true",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 1,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 1
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -79,11 +79,17 @@
   {
     "step": 5,
     "changes": {},
-    "description": "Inspect range(1, n)[1] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
+    "description": "Inspect arr[1] (i=1); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 1,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 1
+        }
+      }
     },
     "condition": {
       "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
@@ -93,11 +99,17 @@
   {
     "step": 6,
     "changes": {},
-    "description": "Inspect range(1, n)[1] (i)",
+    "description": "Inspect arr[1] (i=1)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 1,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 1
+        }
+      }
     }
   },
   {
@@ -110,27 +122,33 @@
         ]
       }
     },
-    "description": "Update duplicates = [2]; Inspect range(1, n)[1] (i)",
+    "description": "Update duplicates = [2]; Inspect arr[1] (i=1)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 1,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 1
+        }
+      }
     }
   },
   {
     "step": 8,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      }
-    },
-    "description": "Update i = 2; Inspect range(1, n)[2] (i); arr[i] == arr[i - 1] -> false",
+    "changes": {},
+    "description": "Inspect arr[2] (i=2); arr[i] == arr[i - 1] -> false",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 2,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 2
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -140,27 +158,33 @@
   {
     "step": 9,
     "changes": {},
-    "description": "Inspect range(1, n)[2] (i)",
+    "description": "Inspect arr[2] (i=2)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 2,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 2
+        }
+      }
     }
   },
   {
     "step": 10,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 3
-      }
-    },
-    "description": "Update i = 3; Inspect range(1, n)[3] (i); arr[i] == arr[i - 1] -> true",
+    "changes": {},
+    "description": "Inspect arr[3] (i=3); arr[i] == arr[i - 1] -> true",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 3,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 3
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -170,11 +194,17 @@
   {
     "step": 11,
     "changes": {},
-    "description": "Inspect range(1, n)[3] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
+    "description": "Inspect arr[3] (i=3); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 3,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 3
+        }
+      }
     },
     "condition": {
       "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
@@ -184,11 +214,17 @@
   {
     "step": 12,
     "changes": {},
-    "description": "Inspect range(1, n)[3] (i)",
+    "description": "Inspect arr[3] (i=3)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 3,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 3
+        }
+      }
     }
   },
   {
@@ -202,27 +238,33 @@
         ]
       }
     },
-    "description": "Update duplicates = [2, 4]; Inspect range(1, n)[3] (i)",
+    "description": "Update duplicates = [2, 4]; Inspect arr[3] (i=3)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 3,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 3
+        }
+      }
     }
   },
   {
     "step": 14,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 4
-      }
-    },
-    "description": "Update i = 4; Inspect range(1, n)[4] (i); arr[i] == arr[i - 1] -> true",
+    "changes": {},
+    "description": "Inspect arr[4] (i=4); arr[i] == arr[i - 1] -> true",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 4,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 4
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -232,11 +274,17 @@
   {
     "step": 15,
     "changes": {},
-    "description": "Inspect range(1, n)[4] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> false",
+    "description": "Inspect arr[4] (i=4); len(duplicates) == 0 or duplicates[-1] != arr[i] -> false",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 4,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 4
+        }
+      }
     },
     "condition": {
       "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
@@ -246,27 +294,33 @@
   {
     "step": 16,
     "changes": {},
-    "description": "Inspect range(1, n)[4] (i)",
+    "description": "Inspect arr[4] (i=4)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 4,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 4
+        }
+      }
     }
   },
   {
     "step": 17,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 5
-      }
-    },
-    "description": "Update i = 5; Inspect range(1, n)[5] (i); arr[i] == arr[i - 1] -> false",
+    "changes": {},
+    "description": "Inspect arr[5] (i=5); arr[i] == arr[i - 1] -> false",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 5,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 5
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -276,27 +330,33 @@
   {
     "step": 18,
     "changes": {},
-    "description": "Inspect range(1, n)[5] (i)",
+    "description": "Inspect arr[5] (i=5)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 5,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 5
+        }
+      }
     }
   },
   {
     "step": 19,
-    "changes": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 6
-      }
-    },
-    "description": "Update i = 6; Inspect range(1, n)[6] (i); arr[i] == arr[i - 1] -> false",
+    "changes": {},
+    "description": "Inspect arr[6] (i=6); arr[i] == arr[i - 1] -> false",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 6,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 6
+        }
+      }
     },
     "condition": {
       "expression": "arr[i] == arr[i - 1]",
@@ -306,11 +366,17 @@
   {
     "step": 20,
     "changes": {},
-    "description": "Inspect range(1, n)[6] (i)",
+    "description": "Inspect arr[6] (i=6)",
     "highlight": {
-      "collection": "range(1, n)",
+      "iterable": "arr",
       "index": 6,
-      "variable": "i"
+      "variables": {
+        "i": {
+          "type": "variable",
+          "data-type": "int",
+          "value": 6
+        }
+      }
     }
   }
 ]

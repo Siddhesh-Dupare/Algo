@@ -118,12 +118,13 @@ bool readLocalsSnapshot(const json& localsObject, std::size_t frameIndex,
   return true;
 }
 
-bool applyLocalChanges(const json& changesObject, std::size_t frameIndex,
+bool applyLocalChanges(const json& changesObject, const char* fieldName,
+                       std::size_t frameIndex,
                        std::vector<TraceVariable>& locals) {
   if (!changesObject.is_object()) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR,
-                 "Invalid trace frame %zu: 'changes' must be an object",
-                 frameIndex);
+                 "Invalid trace frame %zu: '%s' must be an object",
+                 frameIndex, fieldName);
     return false;
   }
 
@@ -148,6 +149,30 @@ bool applyLocalChanges(const json& changesObject, std::size_t frameIndex,
   }
 
   return true;
+}
+
+bool applyHighlightedVariables(const json& frameObject,
+                               std::size_t frameIndex,
+                               std::vector<TraceVariable>& locals) {
+  const auto highlightIt = frameObject.find("highlight");
+  if (highlightIt == frameObject.end()) {
+    return true;
+  }
+
+  if (!highlightIt->is_object()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Invalid trace frame %zu: 'highlight' must be an object",
+                 frameIndex);
+    return false;
+  }
+
+  const auto variablesIt = highlightIt->find("variables");
+  if (variablesIt == highlightIt->end()) {
+    return true;
+  }
+
+  return applyLocalChanges(variablesIt.value(), "highlight.variables",
+                           frameIndex, locals);
 }
 
 }  // namespace
@@ -223,9 +248,14 @@ bool JsonManager::loadJson() {
         return false;
       }
     } else if (changesIt != item.end()) {
-      if (!applyLocalChanges(changesIt.value(), frameIndex, currentLocals)) {
+      if (!applyLocalChanges(changesIt.value(), "changes", frameIndex,
+                             currentLocals)) {
         return false;
       }
+    }
+
+    if (!applyHighlightedVariables(item, frameIndex, currentLocals)) {
+      return false;
     }
 
     traceFrame.locals = currentLocals;
