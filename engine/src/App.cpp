@@ -44,11 +44,17 @@ void App::render() {
   const auto& frames = jsonManager.frames();
   if (frameIndex < frames.size()) {
     const TraceFrame& frame = frames[frameIndex];
+    std::size_t arrayCount = 0;
+    for (const auto& local : frame.locals) {
+      if (local.type == "array" && local.value.is_array())
+        ++arrayCount;
+    }
+
     std::size_t arrayPosition = 0;
     for (const auto& local : frame.locals) {
       if (local.type == "array" && local.value.is_array()) {
         array.create(m_renderer, engine, local, frame.highlight,
-                     arrayPosition++);
+                     arrayPosition++, arrayCount);
       }
     }
   }

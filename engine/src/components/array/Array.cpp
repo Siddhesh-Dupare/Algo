@@ -4,14 +4,14 @@
 
 void Array::create(SDL_Renderer* m_renderer, TTF_TextEngine* engine,
                    const TraceVariable& variable,
-                   const TraceHighlight& highlight, std::size_t row) {
+                   const TraceHighlight& highlight, std::size_t row,
+                   std::size_t totalRows) {
   constexpr float boxWidth = 64.0f;
   constexpr float boxHeight = 64.0f;
   constexpr float indexHeight = 24.0f;
-  constexpr float rowSpacing = 130.0f;
-  constexpr float firstBoxX = 35.0f;
+  constexpr float titleGap = 4.0f;
+  constexpr float rowGap = 12.0f;
   constexpr float boxSpacing = 80.0f;
-  const float boxY = 40.0f + static_cast<float>(row) * rowSpacing;
 
   if (labels.size() <= row)
     labels.resize(row + 1);
@@ -33,8 +33,25 @@ void Array::create(SDL_Renderer* m_renderer, TTF_TextEngine* engine,
       values.empty()
           ? boxWidth
           : boxWidth + static_cast<float>(values.size() - 1) * boxSpacing;
+  int outputWidth = 0;
+  int outputHeight = 0;
+  if (!SDL_GetCurrentRenderOutputSize(m_renderer, &outputWidth,
+                                      &outputHeight)) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Failed to get renderer output size: %s", SDL_GetError());
+    return;
+  }
+
+  const float firstBoxX = (outputWidth - arrayWidth) / 2.0f;
+  const float panelHeight = titleHeight + titleGap + boxHeight + indexHeight;
+  const float totalHeight =
+      panelHeight * totalRows + rowGap * (totalRows - 1);
+  const float firstTitleY = (outputHeight - totalHeight) / 2.0f;
+  const float titleY = firstTitleY + row * (panelHeight + rowGap);
+  const float boxY = titleY + titleHeight + titleGap;
+
   rowLabels[0].draw(firstBoxX + (arrayWidth - titleWidth) / 2.0f,
-                    boxY - titleHeight - 4.0f);
+                    titleY);
 
   squareLabel.setBackgroundColor({0, 0, 0, 0});
 

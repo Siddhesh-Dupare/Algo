@@ -10,7 +10,8 @@ class Array {
 public:
   void create(SDL_Renderer* m_renderer, TTF_TextEngine* engine,
               const TraceVariable& variable,
-              const TraceHighlight& highlight, std::size_t row);
+              const TraceHighlight& highlight, std::size_t row,
+              std::size_t totalRows);
 private:
   Square squares;
   Square squareLabel;
