@@ -50,6 +50,20 @@ The generated engine files are written to `web/public/engine/` and are intention
 
 The web app handles generation through `POST /api/generate`, which calls Groq from the server and validates the returned animation JSON. The playground limits source files to 100 KB.
 
+### Run the native SDL visualizer
+
+The native engine reads `engine/src/json/trace.json`; CMake copies it next to the executable when building:
+
+```bash
+cmake -S engine -B engine/build
+cmake --build engine/build --target engine
+./engine/build/engine
+```
+
+Use **Right Arrow** or **Space** to advance one trace frame, **Left Arrow** to go back, and **Escape** to exit. Array values and indices are shown in centered rows; the active loop index highlights its array cell, and the frame description appears at the bottom.
+
+Trace frames use `changes` for variable updates, so the engine carries unchanged values forward between frames. Optional `highlight` metadata identifies the iterable and index to highlight, while `description` supplies the text shown for that frame.
+
 ## Local MongoDB
 
 For local development only, you can start an unauthenticated MongoDB container bound to your machine:
@@ -91,14 +105,6 @@ Web lint and production build:
 cd web
 npm run lint
 npm run build
-```
-
-Native engine build and tests (CMake fetches its native dependencies):
-
-```bash
-cmake -S engine -B engine/build
-cmake --build engine/build --target game test
-./engine/build/test
 ```
 
 Browser engine build:
