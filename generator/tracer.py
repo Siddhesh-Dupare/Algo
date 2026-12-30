@@ -17,6 +17,7 @@ def compact_frames(frames: list[dict]) -> list[dict]:
         highlighted_variables = (
             set(highlight.get("variables", {})) if highlight is not None else set()
         )
+        error = frame.get("error")
         changes = {
             name: value
             for name, value in current_locals.items()
@@ -28,7 +29,13 @@ def compact_frames(frames: list[dict]) -> list[dict]:
         visible_locals.difference_update(removed)
         condition = frame.get("condition")
 
-        if not changes and not removed and highlight is None and condition is None:
+        if (
+            not changes
+            and not removed
+            and highlight is None
+            and condition is None
+            and error is None
+        ):
             previous_locals = current_locals
             continue
 
@@ -56,6 +63,8 @@ def compact_frames(frames: list[dict]) -> list[dict]:
         if condition is not None:
             result = "true" if condition["result"] else "false"
             description_parts.append(f"{condition['expression']} -> {result}")
+        if error is not None:
+            description_parts.append(f"Error: {error['message']}")
 
         event = {
             "step": len(compacted),
@@ -68,6 +77,8 @@ def compact_frames(frames: list[dict]) -> list[dict]:
             event["highlight"] = highlight
         if condition is not None:
             event["condition"] = condition
+        if error is not None:
+            event["error"] = error
 
         compacted.append(event)
         previous_locals = current_locals

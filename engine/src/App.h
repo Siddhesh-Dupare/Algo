@@ -27,6 +27,7 @@ private:
  JsonManager jsonManager;
 
  Array array;
+ Text descriptionText;
 
  TTF_TextEngine* engine;
  std::size_t frameIndex = 0;

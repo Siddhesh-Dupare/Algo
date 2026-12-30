@@ -30,6 +30,7 @@ public:
   void loadFont();
   void setString(const std::string& content);
   void setColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a = 255);
+  bool setWrapWidth(int width);
   void draw(float x, float y) const;
   void getSize(int* w, int* h) const;
 

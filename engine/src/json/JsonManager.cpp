@@ -273,6 +273,8 @@ bool JsonManager::loadJson() {
     if (!readIntegerField(item, "step", traceFrame.step, frameIndex) ||
         !readIntegerField(item, "line", traceFrame.line, frameIndex) ||
         !readStringField(item, "function", traceFrame.functionName,
+                         frameIndex) ||
+        !readStringField(item, "description", traceFrame.description,
                          frameIndex)) {
       return false;
     }

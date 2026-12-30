@@ -1,5 +1,7 @@
 #include "App.h"
 
+#include <algorithm>
+
 bool App::init() {
   if (!SDL_Init(SDL_INIT_VIDEO)) {
     SDL_LogError(SDL_LOG_CATEGORY_ERROR, "Failed to init SDL SDL_Error: %s", SDL_GetError());
@@ -34,6 +36,13 @@ bool App::init() {
     return false;
   }
 
+  const auto& frames = jsonManager.frames();
+  if (!frames.empty()) {
+    const std::string initialDescription =
+        frames.front().description.empty() ? " " : frames.front().description;
+    descriptionText = Text(engine, initialDescription);
+  }
+
   return true;
 }
 
@@ -41,9 +50,40 @@ void App::render() {
   SDL_SetRenderDrawColor(m_renderer, 0x00, 0x00, 0x00, 0x00);
   SDL_RenderClear(m_renderer);
 
+  int outputWidth = 0;
+  int outputHeight = 0;
+  if (!SDL_GetCurrentRenderOutputSize(m_renderer, &outputWidth,
+                                      &outputHeight)) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Failed to get renderer output size: %s", SDL_GetError());
+    SDL_RenderPresent(m_renderer);
+    return;
+  }
+
   const auto& frames = jsonManager.frames();
   if (frameIndex < frames.size()) {
     const TraceFrame& frame = frames[frameIndex];
+    bool showDescription = !frame.description.empty();
+    int descriptionWidth = 0;
+    int descriptionHeight = 0;
+    float descriptionY = static_cast<float>(outputHeight);
+    float contentHeight = static_cast<float>(outputHeight);
+
+    if (showDescription) {
+      descriptionText.setString(frame.description);
+      if (!descriptionText.setWrapWidth(std::max(outputWidth - 32, 1))) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                     "Failed to set description text wrapping: %s",
+                     SDL_GetError());
+        showDescription = false;
+      } else {
+        descriptionText.getSize(&descriptionWidth, &descriptionHeight);
+        descriptionY =
+            static_cast<float>(outputHeight - descriptionHeight - 12);
+        contentHeight = std::max(descriptionY - 12.0f, 0.0f);
+      }
+    }
+
     std::size_t arrayCount = 0;
     for (const auto& local : frame.locals) {
       if (local.type == "array" && local.value.is_array())
@@ -54,8 +94,13 @@ void App::render() {
     for (const auto& local : frame.locals) {
       if (local.type == "array" && local.value.is_array()) {
         array.create(m_renderer, engine, local, frame.highlight,
-                     arrayPosition++, arrayCount);
+                     arrayPosition++, arrayCount, outputWidth, contentHeight);
       }
+    }
+
+    if (showDescription) {
+      descriptionText.draw((outputWidth - descriptionWidth) / 2.0f,
+                           descriptionY);
     }
   }
 

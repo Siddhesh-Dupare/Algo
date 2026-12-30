@@ -35,6 +35,10 @@ void Text::setColor(Uint8 r, Uint8 g, Uint8 b, Uint8 a) {
     TTF_SetTextColor(m_text, r, g, b, a);
 }
 
+bool Text::setWrapWidth(int width) {
+  return m_text && TTF_SetTextWrapWidth(m_text, width);
+}
+
 void Text::draw(float x, float y) const {
   if (m_text)
     TTF_DrawRendererText(m_text, x, y);

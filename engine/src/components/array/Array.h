@@ -11,7 +11,7 @@ public:
   void create(SDL_Renderer* m_renderer, TTF_TextEngine* engine,
               const TraceVariable& variable,
               const TraceHighlight& highlight, std::size_t row,
-              std::size_t totalRows);
+              std::size_t totalRows, int outputWidth, float contentHeight);
 private:
   Square squares;
   Square squareLabel;

@@ -285,6 +285,12 @@ class PythonTracer:
             )
             initializer.wait_for_response(breakpoint_sequence)
 
+            exception_breakpoints_sequence = initializer.send(
+                "setExceptionBreakpoints",
+                {"filters": ["uncaught"]},
+            )
+            initializer.wait_for_response(exception_breakpoints_sequence)
+
             configuration_sequence = initializer.send("configurationDone")
             initializer.wait_for_response(configuration_sequence)
 
@@ -426,9 +432,18 @@ class PythonTracer:
                         for name, value in locals_map.items()
                     }
                 if is_exception:
-                    frame_record["error"] = body.get(
-                        "description", "Exception occurred"
-                    )
+                    error_message = body.get("description", "Exception occurred")
+                    frame_record["error"] = {
+                        "type": "exception",
+                        "message": error_message,
+                        "line": top_frame.get("line"),
+                    }
+                    if body.get("text"):
+                        frame_record["error"]["exception"] = body["text"]
+                        if body["text"] not in error_message:
+                            frame_record["error"]["message"] = (
+                                f"{body['text']}: {error_message}"
+                            )
                     frames.append(frame_record)
                     break
 

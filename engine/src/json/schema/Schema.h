@@ -24,6 +24,7 @@ struct TraceFrame {
   int step = 0;
   int line = 0;
   std::string functionName;
+  std::string description;
   std::vector<TraceVariable> locals;
   TraceHighlight highlight;
 };
