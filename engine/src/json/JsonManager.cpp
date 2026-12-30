@@ -133,6 +133,7 @@ bool JsonManager::loadJson() {
 
         const json& variableObject = variableIt.value();
         const auto typeIt = variableObject.find("type");
+        const auto dataTypeIt = variableObject.find("data-type");
         const auto valueIt = variableObject.find("value");
         if (typeIt == variableObject.end() || !typeIt->is_string() ||
             valueIt == variableObject.end()) {
@@ -147,6 +148,17 @@ bool JsonManager::loadJson() {
         TraceVariable variable;
         variable.name = variableIt.key();
         variable.type = typeIt->get<std::string>();
+        if (dataTypeIt != variableObject.end()) {
+          if (!dataTypeIt->is_string()) {
+            SDL_LogError(
+                SDL_LOG_CATEGORY_ERROR,
+                "Invalid trace frame %zu: local '%s' has non-string "
+                "'data-type'",
+                frameIndex, variableIt.key().c_str());
+            return false;
+          }
+          variable.dataType = dataTypeIt->get<std::string>();
+        }
         variable.value = *valueIt;
         traceFrame.locals.push_back(std::move(variable));
       }

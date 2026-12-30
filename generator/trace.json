@@ -30,7 +30,8 @@
         ]
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     }
@@ -50,7 +51,8 @@
         ]
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     }
@@ -74,7 +76,8 @@
         "value": {}
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     }
@@ -85,11 +88,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 0
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "nums": {
@@ -106,7 +111,8 @@
         "value": {}
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -122,11 +128,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 0
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "nums": {
@@ -139,7 +147,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "storage": {
@@ -147,7 +156,8 @@
         "value": {}
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -167,11 +177,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 0
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "nums": {
@@ -184,7 +196,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "storage": {
@@ -192,7 +205,8 @@
         "value": {}
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -208,11 +222,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 0
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "nums": {
@@ -225,7 +241,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "storage": {
@@ -235,7 +252,8 @@
         }
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -251,11 +269,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 1
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "nums": {
@@ -268,7 +288,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "storage": {
@@ -278,7 +299,8 @@
         }
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -294,11 +316,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 1
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "nums": {
@@ -311,7 +335,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "storage": {
@@ -321,7 +346,8 @@
         }
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },
@@ -341,11 +367,13 @@
     "function": "twoSum",
     "locals": {
       "i": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 1
       },
       "num": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 7
       },
       "nums": {
@@ -358,7 +386,8 @@
         ]
       },
       "required": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 2
       },
       "storage": {
@@ -368,7 +397,8 @@
         }
       },
       "target": {
-        "type": "int",
+        "type": "variable",
+        "data-type": "int",
         "value": 9
       }
     },

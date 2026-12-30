@@ -50,6 +50,13 @@ class PythonTracer:
         else:
             value_type = "unknown"
 
+        if value_type in {"null", "bool", "int", "float", "string"}:
+            return {
+                "type": "variable",
+                "data-type": value_type,
+                "value": parsed,
+            }
+
         return {"type": value_type, "value": parsed}
 
     @staticmethod

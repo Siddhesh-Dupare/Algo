@@ -10,6 +10,7 @@ using VarValue = nlohmann::ordered_json;
 struct TraceVariable {
   std::string name;
   std::string type;
+  std::string dataType;
   VarValue value;
 };
 
