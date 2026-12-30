@@ -3,67 +3,80 @@
 #include <string>
 
 void Array::create(SDL_Renderer* m_renderer, TTF_TextEngine* engine,
-                   const TraceVariable& variable) {
-  constexpr float boxWidth = 100.0f;
-  constexpr float boxHeight = 100.0f;
-  constexpr float indexHeight = 28.0f;
-  constexpr float boxY = 40.0f;
-  constexpr float firstBoxX = 100.0f;
-  constexpr float boxSpacing = 120.0f;
+                   const TraceVariable& variable,
+                   const TraceHighlight& highlight, std::size_t row) {
+  constexpr float boxWidth = 64.0f;
+  constexpr float boxHeight = 64.0f;
+  constexpr float indexHeight = 24.0f;
+  constexpr float rowSpacing = 130.0f;
+  constexpr float firstBoxX = 35.0f;
+  constexpr float boxSpacing = 80.0f;
+  const float boxY = 40.0f + static_cast<float>(row) * rowSpacing;
+
+  if (labels.size() <= row)
+    labels.resize(row + 1);
+  std::vector<Text>& rowLabels = labels[row];
 
   const VarValue& values = variable.value;
   const std::string title =
       variable.name + " (size: " + std::to_string(values.size()) + ")";
 
-  if (labels.empty())
-    labels.emplace_back(engine, title);
+  if (rowLabels.empty())
+    rowLabels.emplace_back(engine, title);
   else
-    labels[0].setString(title);
+    rowLabels[0].setString(title);
 
   int titleWidth = 0;
   int titleHeight = 0;
-  labels[0].getSize(&titleWidth, &titleHeight);
+  rowLabels[0].getSize(&titleWidth, &titleHeight);
   const float arrayWidth =
       values.empty()
           ? boxWidth
           : boxWidth + static_cast<float>(values.size() - 1) * boxSpacing;
-  labels[0].draw(firstBoxX + (arrayWidth - titleWidth) / 2.0f,
-                 (boxY - titleHeight) / 2.0f);
+  rowLabels[0].draw(firstBoxX + (arrayWidth - titleWidth) / 2.0f,
+                    boxY - titleHeight - 4.0f);
 
   squareLabel.setBackgroundColor({0, 0, 0, 0});
 
   for (std::size_t i = 0; i < values.size(); ++i) {
     const float x = firstBoxX + static_cast<float>(i) * boxSpacing;
+    const bool isHighlighted =
+        highlight.iterable == variable.name && highlight.index >= 0 &&
+        static_cast<std::size_t>(highlight.index) == i;
+    squares.setBackgroundColor(
+        isHighlighted ? SDL_Color{255, 190, 0, 255}
+                      : SDL_Color{255, 0, 0, 255});
     squares.create(m_renderer, x, boxY, boxWidth, boxHeight);
 
     const std::string value = values[i].dump();
     const std::string index = std::to_string(i);
+
     const std::size_t valueTextIndex = 1 + i * 2;
     const std::size_t indexTextIndex = valueTextIndex + 1;
 
-    if (labels.size() <= valueTextIndex)
-      labels.emplace_back(engine, value);
+    if (rowLabels.size() <= valueTextIndex)
+      rowLabels.emplace_back(engine, value);
     else
-      labels[valueTextIndex].setString(value);
+      rowLabels[valueTextIndex].setString(value);
 
-    if (labels.size() <= indexTextIndex)
-      labels.emplace_back(engine, index);
+    if (rowLabels.size() <= indexTextIndex)
+      rowLabels.emplace_back(engine, index);
     else
-      labels[indexTextIndex].setString(index);
+      rowLabels[indexTextIndex].setString(index);
 
     squareLabel.create(m_renderer, x, boxY + boxHeight, boxWidth, indexHeight);
 
     int textWidth = 0;
     int textHeight = 0;
-    labels[valueTextIndex].getSize(&textWidth, &textHeight);
-    labels[valueTextIndex].draw(
+    rowLabels[valueTextIndex].getSize(&textWidth, &textHeight);
+    rowLabels[valueTextIndex].draw(
         x + (boxWidth - textWidth) / 2.0f,
         boxY + (boxHeight - textHeight) / 2.0f);
 
     int indexWidth = 0;
     int indexTextHeight = 0;
-    labels[indexTextIndex].getSize(&indexWidth, &indexTextHeight);
-    labels[indexTextIndex].draw(
+    rowLabels[indexTextIndex].getSize(&indexWidth, &indexTextHeight);
+    rowLabels[indexTextIndex].draw(
         x + (boxWidth - indexWidth) / 2.0f,
         boxY + boxHeight + (indexHeight - indexTextHeight) / 2.0f);
   }

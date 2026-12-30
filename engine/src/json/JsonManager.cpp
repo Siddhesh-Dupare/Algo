@@ -151,9 +151,9 @@ bool applyLocalChanges(const json& changesObject, const char* fieldName,
   return true;
 }
 
-bool applyHighlightedVariables(const json& frameObject,
-                               std::size_t frameIndex,
-                               std::vector<TraceVariable>& locals) {
+bool readHighlight(const json& frameObject, std::size_t frameIndex,
+                   TraceHighlight& highlight,
+                   std::vector<TraceVariable>& locals) {
   const auto highlightIt = frameObject.find("highlight");
   if (highlightIt == frameObject.end()) {
     return true;
@@ -166,13 +166,57 @@ bool applyHighlightedVariables(const json& frameObject,
     return false;
   }
 
-  const auto variablesIt = highlightIt->find("variables");
-  if (variablesIt == highlightIt->end()) {
-    return true;
+  if (!readStringField(*highlightIt, "iterable", highlight.iterable,
+                       frameIndex)) {
+    return false;
+  }
+  if (highlight.iterable.empty() &&
+      !readStringField(*highlightIt, "collection", highlight.iterable,
+                       frameIndex)) {
+    return false;
   }
 
-  return applyLocalChanges(variablesIt.value(), "highlight.variables",
-                           frameIndex, locals);
+  const auto indexIt = highlightIt->find("index");
+  if (indexIt != highlightIt->end()) {
+    if (!readIntegerField(*highlightIt, "index", highlight.index,
+                          frameIndex)) {
+      return false;
+    }
+    if (highlight.index < 0) {
+      SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                   "Invalid trace frame %zu: highlight 'index' must be "
+                   "non-negative",
+                   frameIndex);
+      return false;
+    }
+  }
+
+  const auto variablesIt = highlightIt->find("variables");
+  if (variablesIt != highlightIt->end()) {
+    if (!applyLocalChanges(variablesIt.value(), "highlight.variables",
+                           frameIndex, locals)) {
+      return false;
+    }
+
+    for (auto variableIt = variablesIt->begin();
+         variableIt != variablesIt->end(); ++variableIt) {
+      highlight.variables.push_back(variableIt.key());
+    }
+  } else {
+    const auto variableIt = highlightIt->find("variable");
+    if (variableIt != highlightIt->end()) {
+      if (!variableIt->is_string()) {
+        SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                     "Invalid trace frame %zu: highlight 'variable' must be "
+                     "a string",
+                     frameIndex);
+        return false;
+      }
+      highlight.variables.push_back(variableIt->get<std::string>());
+    }
+  }
+
+  return true;
 }
 
 }  // namespace
@@ -254,7 +298,8 @@ bool JsonManager::loadJson() {
       }
     }
 
-    if (!applyHighlightedVariables(item, frameIndex, currentLocals)) {
+    if (!readHighlight(item, frameIndex, traceFrame.highlight,
+                       currentLocals)) {
       return false;
     }
 

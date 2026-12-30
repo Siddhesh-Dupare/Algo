@@ -43,15 +43,12 @@ void App::render() {
 
   const auto& frames = jsonManager.frames();
   if (frameIndex < frames.size()) {
-    bool arrayRendered = false;
-    std::size_t variablePosition = 0;
-    for (const auto& local : frames[frameIndex].locals) {
-      if (!arrayRendered && local.type == "array" && local.value.is_array()) {
-        array.create(m_renderer, engine, local);
-        arrayRendered = true;
-      } else if (local.type == "variable") {
-        variable.create(m_renderer, engine, local, variablePosition);
-        ++variablePosition;
+    const TraceFrame& frame = frames[frameIndex];
+    std::size_t arrayPosition = 0;
+    for (const auto& local : frame.locals) {
+      if (local.type == "array" && local.value.is_array()) {
+        array.create(m_renderer, engine, local, frame.highlight,
+                     arrayPosition++);
       }
     }
   }

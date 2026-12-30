@@ -14,9 +14,16 @@ struct TraceVariable {
   VarValue value;
 };
 
+struct TraceHighlight {
+  std::string iterable;
+  int index = -1;
+  std::vector<std::string> variables;
+};
+
 struct TraceFrame {
   int step = 0;
   int line = 0;
   std::string functionName;
   std::vector<TraceVariable> locals;
+  TraceHighlight highlight;
 };
