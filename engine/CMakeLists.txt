@@ -40,6 +40,7 @@ add_executable(engine WIN32
   src/json/JsonManager.cpp
   src/shapes/square/Square.cpp
   src/components/array/Array.cpp
+  src/components/variable/Variable.cpp
   src/components/text/Text.cpp
 )
 

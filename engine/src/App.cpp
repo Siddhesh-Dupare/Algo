@@ -43,10 +43,15 @@ void App::render() {
 
   const auto& frames = jsonManager.frames();
   if (!frames.empty()) {
-    for (const auto& local : frames[0].locals) {
-      if (local.type == "array" && local.value.is_array()) {
+    bool arrayRendered = false;
+    std::size_t variablePosition = 0;
+    for (const auto& local : frames[1].locals) {
+      if (!arrayRendered && local.type == "array" && local.value.is_array()) {
         array.create(m_renderer, engine, local);
-        break;
+        arrayRendered = true;
+      } else if (local.type == "variable") {
+        variable.create(m_renderer, engine, local, variablePosition);
+        ++variablePosition;
       }
     }
   }

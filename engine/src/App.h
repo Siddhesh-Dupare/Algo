@@ -2,6 +2,7 @@
 #include <SDL3/SDL.h>
 #include "./json/JsonManager.h"
 #include "./components/array/Array.h"
+#include "./components/variable/Variable.h"
 #include "./components/text/Text.h"
 #include <vector>
 #include <SDL3_ttf/SDL_ttf.h>
@@ -26,6 +27,7 @@ private:
  JsonManager jsonManager;
 
  Array array;
+ Variable variable;
 
  TTF_TextEngine* engine;
 };
