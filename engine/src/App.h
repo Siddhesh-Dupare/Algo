@@ -27,5 +27,5 @@ private:
 
  Array array;
 
- std::vector<Text> labels;
+ TTF_TextEngine* engine;
 };
