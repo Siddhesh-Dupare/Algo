@@ -2,6 +2,7 @@
 
 #include <SDL3/SDL.h>
 
+#include <algorithm>
 #include <fstream>
 #include <string>
 #include <utility>
@@ -55,6 +56,100 @@ bool readStringField(const json& object, const char* field, std::string& value,
   return true;
 }
 
+bool readLocal(const json& localObject, const std::string& name,
+               TraceVariable& variable, std::size_t frameIndex) {
+  if (!localObject.is_object()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Invalid trace frame %zu: local '%s' must be an object",
+                 frameIndex, name.c_str());
+    return false;
+  }
+
+  const auto typeIt = localObject.find("type");
+  const auto dataTypeIt = localObject.find("data-type");
+  const auto valueIt = localObject.find("value");
+  if (typeIt == localObject.end() || !typeIt->is_string() ||
+      valueIt == localObject.end()) {
+    SDL_LogError(
+        SDL_LOG_CATEGORY_ERROR,
+        "Invalid trace frame %zu: local '%s' needs string 'type' and "
+        "'value' fields",
+        frameIndex, name.c_str());
+    return false;
+  }
+
+  if (dataTypeIt != localObject.end() && !dataTypeIt->is_string()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Invalid trace frame %zu: local '%s' has non-string "
+                 "'data-type'",
+                 frameIndex, name.c_str());
+    return false;
+  }
+
+  variable.name = name;
+  variable.type = typeIt->get<std::string>();
+  variable.dataType =
+      dataTypeIt == localObject.end() ? "" : dataTypeIt->get<std::string>();
+  variable.value = *valueIt;
+  return true;
+}
+
+bool readLocalsSnapshot(const json& localsObject, std::size_t frameIndex,
+                        std::vector<TraceVariable>& locals) {
+  if (!localsObject.is_object()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Invalid trace frame %zu: 'locals' must be an object",
+                 frameIndex);
+    return false;
+  }
+
+  std::vector<TraceVariable> snapshot;
+  snapshot.reserve(localsObject.size());
+  for (auto localIt = localsObject.begin(); localIt != localsObject.end();
+       ++localIt) {
+    TraceVariable variable;
+    if (!readLocal(localIt.value(), localIt.key(), variable, frameIndex)) {
+      return false;
+    }
+    snapshot.push_back(std::move(variable));
+  }
+
+  locals = std::move(snapshot);
+  return true;
+}
+
+bool applyLocalChanges(const json& changesObject, std::size_t frameIndex,
+                       std::vector<TraceVariable>& locals) {
+  if (!changesObject.is_object()) {
+    SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                 "Invalid trace frame %zu: 'changes' must be an object",
+                 frameIndex);
+    return false;
+  }
+
+  for (auto changeIt = changesObject.begin(); changeIt != changesObject.end();
+       ++changeIt) {
+    TraceVariable changedVariable;
+    if (!readLocal(changeIt.value(), changeIt.key(), changedVariable,
+                   frameIndex)) {
+      return false;
+    }
+
+    const auto existing = std::find_if(
+        locals.begin(), locals.end(),
+        [&changedVariable](const TraceVariable& local) {
+          return local.name == changedVariable.name;
+        });
+    if (existing == locals.end()) {
+      locals.push_back(std::move(changedVariable));
+    } else {
+      *existing = std::move(changedVariable);
+    }
+  }
+
+  return true;
+}
+
 }  // namespace
 
 bool JsonManager::loadJson() {
@@ -94,6 +189,7 @@ bool JsonManager::loadJson() {
 
   std::vector<TraceFrame> parsedFrames;
   parsedFrames.reserve(rawData.size());
+  std::vector<TraceVariable> currentLocals;
 
   for (std::size_t frameIndex = 0; frameIndex < rawData.size(); ++frameIndex) {
     const json& item = rawData[frameIndex];
@@ -113,57 +209,26 @@ bool JsonManager::loadJson() {
     }
 
     const auto localsIt = item.find("locals");
+    const auto changesIt = item.find("changes");
+    if (localsIt != item.end() && changesIt != item.end()) {
+      SDL_LogError(SDL_LOG_CATEGORY_ERROR,
+                   "Invalid trace frame %zu: use either 'locals' or "
+                   "'changes', not both",
+                   frameIndex);
+      return false;
+    }
+
     if (localsIt != item.end()) {
-      if (!localsIt->is_object()) {
-        SDL_LogError(SDL_LOG_CATEGORY_ERROR,
-                     "Invalid trace frame %zu: 'locals' must be an object",
-                     frameIndex);
+      if (!readLocalsSnapshot(localsIt.value(), frameIndex, currentLocals)) {
         return false;
       }
-
-      for (auto variableIt = localsIt->begin(); variableIt != localsIt->end();
-           ++variableIt) {
-        if (!variableIt.value().is_object()) {
-          SDL_LogError(
-              SDL_LOG_CATEGORY_ERROR,
-              "Invalid trace frame %zu: local '%s' must be an object",
-              frameIndex, variableIt.key().c_str());
-          return false;
-        }
-
-        const json& variableObject = variableIt.value();
-        const auto typeIt = variableObject.find("type");
-        const auto dataTypeIt = variableObject.find("data-type");
-        const auto valueIt = variableObject.find("value");
-        if (typeIt == variableObject.end() || !typeIt->is_string() ||
-            valueIt == variableObject.end()) {
-          SDL_LogError(
-              SDL_LOG_CATEGORY_ERROR,
-              "Invalid trace frame %zu: local '%s' needs string 'type' and "
-              "'value' fields",
-              frameIndex, variableIt.key().c_str());
-          return false;
-        }
-
-        TraceVariable variable;
-        variable.name = variableIt.key();
-        variable.type = typeIt->get<std::string>();
-        if (dataTypeIt != variableObject.end()) {
-          if (!dataTypeIt->is_string()) {
-            SDL_LogError(
-                SDL_LOG_CATEGORY_ERROR,
-                "Invalid trace frame %zu: local '%s' has non-string "
-                "'data-type'",
-                frameIndex, variableIt.key().c_str());
-            return false;
-          }
-          variable.dataType = dataTypeIt->get<std::string>();
-        }
-        variable.value = *valueIt;
-        traceFrame.locals.push_back(std::move(variable));
+    } else if (changesIt != item.end()) {
+      if (!applyLocalChanges(changesIt.value(), frameIndex, currentLocals)) {
+        return false;
       }
     }
 
+    traceFrame.locals = currentLocals;
     parsedFrames.push_back(std::move(traceFrame));
   }
 

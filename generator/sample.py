@@ -1,14 +1,21 @@
+def find_duplicates(arr):
+    # Step 1: Sort the array in-place (O(n log n))
+    arr.sort()
 
-def twoSum(nums, target):
-    storage = {}
-    for i, num in enumerate(nums):
-        required: int = target - num
-        if required in storage:
-            return [storage[required], i]
-        storage[num] = i
+    duplicates = []
+    n = len(arr)
 
-    return [-1, -1]
+    # Step 2: Compare adjacent elements (O(n))
+    for i in range(1, n):
+        if arr[i] == arr[i - 1]:
+            # Avoid adding the same duplicate more than once
+            if len(duplicates) == 0 or duplicates[-1] != arr[i]:
+                duplicates.append(arr[i])
 
-nums = [ 2, 7, 11, 15 ]
-target = 9
-print(twoSum(nums, target))
+    return duplicates
+
+
+# Example Usage
+arr = [4, 2, 7, 2, 8, 4, 4]
+print("Array:", arr)
+print("Duplicates:", find_duplicates(arr))

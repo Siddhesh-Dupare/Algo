@@ -42,10 +42,10 @@ void App::render() {
   SDL_RenderClear(m_renderer);
 
   const auto& frames = jsonManager.frames();
-  if (!frames.empty()) {
+  if (frameIndex < frames.size()) {
     bool arrayRendered = false;
     std::size_t variablePosition = 0;
-    for (const auto& local : frames[1].locals) {
+    for (const auto& local : frames[frameIndex].locals) {
       if (!arrayRendered && local.type == "array" && local.value.is_array()) {
         array.create(m_renderer, engine, local);
         arrayRendered = true;
@@ -68,6 +68,14 @@ void App::handleEvents() {
     if (event.type == SDL_EVENT_KEY_DOWN) {
       if (event.key.key == SDLK_ESCAPE)
         running = false;
+      else if (event.key.key == SDLK_RIGHT || event.key.key == SDLK_SPACE) {
+        const auto& frames = jsonManager.frames();
+        if (frameIndex + 1 < frames.size())
+          ++frameIndex;
+      } else if (event.key.key == SDLK_LEFT && frameIndex > 0) {
+        --frameIndex;
+      }
+
       SDL_Log("Key Press %s", SDL_GetKeyName(event.key.key));
     }
   }

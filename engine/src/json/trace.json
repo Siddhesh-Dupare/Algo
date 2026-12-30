@@ -1,411 +1,316 @@
 [
   {
     "step": 0,
-    "line": 13,
-    "function": "<module>",
-    "locals": {
-      "nums": {
+    "changes": {
+      "arr": {
         "type": "array",
         "value": [
+          4,
           2,
           7,
-          11,
-          15
+          2,
+          8,
+          4,
+          4
         ]
       }
-    }
+    },
+    "description": "Initialize arr = [4, 2, 7, 2, 8, 4, 4]"
   },
   {
     "step": 1,
-    "line": 14,
-    "function": "<module>",
-    "locals": {
-      "nums": {
+    "changes": {
+      "arr": {
         "type": "array",
         "value": [
           2,
+          2,
+          4,
+          4,
+          4,
           7,
-          11,
-          15
+          8
         ]
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
       }
-    }
+    },
+    "description": "Update arr = [2, 2, 4, 4, 4, 7, 8]"
   },
   {
     "step": 2,
-    "line": 3,
-    "function": "twoSum",
-    "locals": {
-      "nums": {
+    "changes": {
+      "duplicates": {
         "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
+        "value": []
       }
-    }
+    },
+    "description": "Initialize duplicates = []"
   },
   {
     "step": 3,
-    "line": 4,
-    "function": "twoSum",
-    "locals": {
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "storage": {
-        "type": "dict",
-        "value": {}
-      },
-      "target": {
+    "changes": {
+      "n": {
         "type": "variable",
         "data-type": "int",
-        "value": 9
+        "value": 7
       }
-    }
+    },
+    "description": "Initialize n = 7"
   },
   {
     "step": 4,
-    "line": 5,
-    "function": "twoSum",
-    "locals": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 0
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "storage": {
-        "type": "dict",
-        "value": {}
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
-      }
-    },
-    "highlight": {
-      "collection": "nums",
-      "index": 0,
-      "variable": "num"
-    }
-  },
-  {
-    "step": 5,
-    "line": 6,
-    "function": "twoSum",
-    "locals": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 0
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "storage": {
-        "type": "dict",
-        "value": {}
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
-      }
-    },
-    "highlight": {
-      "collection": "nums",
-      "index": 0,
-      "variable": "num"
-    },
-    "condition": {
-      "expression": "required in storage",
-      "result": false
-    }
-  },
-  {
-    "step": 6,
-    "line": 8,
-    "function": "twoSum",
-    "locals": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 0
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "storage": {
-        "type": "dict",
-        "value": {}
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
-      }
-    },
-    "highlight": {
-      "collection": "nums",
-      "index": 0,
-      "variable": "num"
-    }
-  },
-  {
-    "step": 7,
-    "line": 4,
-    "function": "twoSum",
-    "locals": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 0
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "storage": {
-        "type": "dict",
-        "value": {
-          "2": 0
-        }
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
-      }
-    },
-    "highlight": {
-      "collection": "nums",
-      "index": 0,
-      "variable": "num"
-    }
-  },
-  {
-    "step": 8,
-    "line": 5,
-    "function": "twoSum",
-    "locals": {
+    "changes": {
       "i": {
         "type": "variable",
         "data-type": "int",
         "value": 1
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "storage": {
-        "type": "dict",
-        "value": {
-          "2": 0
-        }
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
       }
     },
+    "description": "Initialize i = 1; Inspect range(1, n)[1] (i); arr[i] == arr[i - 1] -> true",
     "highlight": {
-      "collection": "nums",
+      "collection": "range(1, n)",
       "index": 1,
-      "variable": "num"
-    }
-  },
-  {
-    "step": 9,
-    "line": 6,
-    "function": "twoSum",
-    "locals": {
-      "i": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 1
-      },
-      "num": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 7
-      },
-      "nums": {
-        "type": "array",
-        "value": [
-          2,
-          7,
-          11,
-          15
-        ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "storage": {
-        "type": "dict",
-        "value": {
-          "2": 0
-        }
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
-      }
-    },
-    "highlight": {
-      "collection": "nums",
-      "index": 1,
-      "variable": "num"
+      "variable": "i"
     },
     "condition": {
-      "expression": "required in storage",
+      "expression": "arr[i] == arr[i - 1]",
       "result": true
     }
   },
   {
-    "step": 10,
-    "line": 7,
-    "function": "twoSum",
-    "locals": {
+    "step": 5,
+    "changes": {},
+    "description": "Inspect range(1, n)[1] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 1,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
+      "result": true
+    }
+  },
+  {
+    "step": 6,
+    "changes": {},
+    "description": "Inspect range(1, n)[1] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 1,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 7,
+    "changes": {
+      "duplicates": {
+        "type": "array",
+        "value": [
+          2
+        ]
+      }
+    },
+    "description": "Update duplicates = [2]; Inspect range(1, n)[1] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 1,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 8,
+    "changes": {
       "i": {
         "type": "variable",
         "data-type": "int",
-        "value": 1
-      },
-      "num": {
+        "value": 2
+      }
+    },
+    "description": "Update i = 2; Inspect range(1, n)[2] (i); arr[i] == arr[i - 1] -> false",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 2,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "arr[i] == arr[i - 1]",
+      "result": false
+    }
+  },
+  {
+    "step": 9,
+    "changes": {},
+    "description": "Inspect range(1, n)[2] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 2,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 10,
+    "changes": {
+      "i": {
         "type": "variable",
         "data-type": "int",
-        "value": 7
-      },
-      "nums": {
+        "value": 3
+      }
+    },
+    "description": "Update i = 3; Inspect range(1, n)[3] (i); arr[i] == arr[i - 1] -> true",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 3,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "arr[i] == arr[i - 1]",
+      "result": true
+    }
+  },
+  {
+    "step": 11,
+    "changes": {},
+    "description": "Inspect range(1, n)[3] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> true",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 3,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
+      "result": true
+    }
+  },
+  {
+    "step": 12,
+    "changes": {},
+    "description": "Inspect range(1, n)[3] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 3,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 13,
+    "changes": {
+      "duplicates": {
         "type": "array",
         "value": [
           2,
-          7,
-          11,
-          15
+          4
         ]
-      },
-      "required": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 2
-      },
-      "storage": {
-        "type": "dict",
-        "value": {
-          "2": 0
-        }
-      },
-      "target": {
-        "type": "variable",
-        "data-type": "int",
-        "value": 9
       }
     },
+    "description": "Update duplicates = [2, 4]; Inspect range(1, n)[3] (i)",
     "highlight": {
-      "collection": "nums",
-      "index": 1,
-      "variable": "num"
+      "collection": "range(1, n)",
+      "index": 3,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 14,
+    "changes": {
+      "i": {
+        "type": "variable",
+        "data-type": "int",
+        "value": 4
+      }
+    },
+    "description": "Update i = 4; Inspect range(1, n)[4] (i); arr[i] == arr[i - 1] -> true",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 4,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "arr[i] == arr[i - 1]",
+      "result": true
+    }
+  },
+  {
+    "step": 15,
+    "changes": {},
+    "description": "Inspect range(1, n)[4] (i); len(duplicates) == 0 or duplicates[-1] != arr[i] -> false",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 4,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "len(duplicates) == 0 or duplicates[-1] != arr[i]",
+      "result": false
+    }
+  },
+  {
+    "step": 16,
+    "changes": {},
+    "description": "Inspect range(1, n)[4] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 4,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 17,
+    "changes": {
+      "i": {
+        "type": "variable",
+        "data-type": "int",
+        "value": 5
+      }
+    },
+    "description": "Update i = 5; Inspect range(1, n)[5] (i); arr[i] == arr[i - 1] -> false",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 5,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "arr[i] == arr[i - 1]",
+      "result": false
+    }
+  },
+  {
+    "step": 18,
+    "changes": {},
+    "description": "Inspect range(1, n)[5] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 5,
+      "variable": "i"
+    }
+  },
+  {
+    "step": 19,
+    "changes": {
+      "i": {
+        "type": "variable",
+        "data-type": "int",
+        "value": 6
+      }
+    },
+    "description": "Update i = 6; Inspect range(1, n)[6] (i); arr[i] == arr[i - 1] -> false",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 6,
+      "variable": "i"
+    },
+    "condition": {
+      "expression": "arr[i] == arr[i - 1]",
+      "result": false
+    }
+  },
+  {
+    "step": 20,
+    "changes": {},
+    "description": "Inspect range(1, n)[6] (i)",
+    "highlight": {
+      "collection": "range(1, n)",
+      "index": 6,
+      "variable": "i"
     }
   }
 ]

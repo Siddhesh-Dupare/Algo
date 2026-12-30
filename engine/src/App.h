@@ -5,6 +5,7 @@
 #include "./components/variable/Variable.h"
 #include "./components/text/Text.h"
 #include <vector>
+#include <cstddef>
 #include <SDL3_ttf/SDL_ttf.h>
 
 constexpr int SCREEN_WIDTH = 640;
@@ -30,4 +31,5 @@ private:
  Variable variable;
 
  TTF_TextEngine* engine;
+ std::size_t frameIndex = 0;
 };

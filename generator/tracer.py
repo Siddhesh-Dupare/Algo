@@ -6,6 +6,64 @@ from languages.Initializer import Initializer
 from languages.python_tracer import PythonTracer
 
 
+def compact_frames(frames: list[dict]) -> list[dict]:
+    compacted = []
+    previous_locals = {}
+
+    for frame in frames:
+        current_locals = frame.get("locals", {})
+        changes = {
+            name: value
+            for name, value in current_locals.items()
+            if previous_locals.get(name) != value
+        }
+        removed = sorted(previous_locals.keys() - current_locals.keys())
+        highlight = frame.get("highlight")
+        condition = frame.get("condition")
+
+        if not changes and not removed and highlight is None and condition is None:
+            previous_locals = current_locals
+            continue
+
+        description_parts = []
+        for name, value in changes.items():
+            action = "Initialize" if name not in previous_locals else "Update"
+            formatted_value = json.dumps(value["value"], ensure_ascii=False)
+            description_parts.append(f"{action} {name} = {formatted_value}")
+
+        for name in removed:
+            description_parts.append(f"Remove {name}")
+
+        if highlight is not None:
+            highlight_text = (
+                f"Inspect {highlight['collection']}[{highlight['index']}]"
+            )
+            if highlight.get("variable"):
+                highlight_text += f" ({highlight['variable']})"
+            description_parts.append(highlight_text)
+
+        if condition is not None:
+            result = "true" if condition["result"] else "false"
+            description_parts.append(f"{condition['expression']} -> {result}")
+
+        event = {
+            "step": len(compacted),
+            "changes": changes,
+            "description": "; ".join(description_parts),
+        }
+        if removed:
+            event["removed"] = removed
+        if highlight is not None:
+            event["highlight"] = highlight
+        if condition is not None:
+            event["condition"] = condition
+
+        compacted.append(event)
+        previous_locals = current_locals
+
+    return compacted
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         raise SystemExit(
@@ -22,7 +80,7 @@ def main() -> None:
         )
 
     output = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("trace.json")
-    frames = PythonTracer().trace_file(str(source))
+    frames = compact_frames(PythonTracer().trace_file(str(source)))
 
     with output.open("w", encoding="utf-8") as trace_file:
         json.dump(frames, trace_file, indent=2)
