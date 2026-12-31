@@ -4,28 +4,51 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-secondary: var(--secondary);
-  --color-primary: var(--primary);
-  --color-accent: var(--accent);
-}
+@theme {
+  /*
+   * BACKGROUND (#2F3E46) — Deep Slate Charcoal
+   * Purpose: Base app canvas and lowest elevation layer.
+   * Use for: Full-page background, main workspace, code editor background,
+   *          visualizer canvas, and input fields.
+   * Tailwind: bg-background, border-background
+   */
+  --color-background: oklch(34.7% 0.024 221.3);
 
-@layer base {
-  :root {
-    --background: oklch(95% 0.002 153);
-    --foreground: oklch(16% 0.005 292);
-    --secondary: oklch(38% 0.016 252);
-    --primary: oklch(56% 0.251 28.6);
-    --accent: oklch(80% 0.168 72.6);
-  }
+  /*
+   * FOREGROUND (#CAD2C5) — Soft Ash-Sage
+   * Purpose: Primary readable ink with softer contrast than pure white.
+   * Use for: Headings, body copy, code syntax base text, icons, default/unvisited
+   *          graph or tree nodes, and inactive navigation labels.
+   * Tailwind: text-foreground, fill-foreground, stroke-foreground
+   */
+  --color-foreground: oklch(85.2% 0.019 131.6);
 
-  .dark {
-    --background: oklch(16% 0.005 292);
-    --foreground: oklch(95% 0.002 153);
-    --secondary: oklch(38% 0.016 252);
-    --primary: oklch(56% 0.251 28.6);
-    --accent: oklch(80% 0.168 72.6);
-  }
+  /*
+   * SECONDARY (#354F52) — Dark Teal-Slate
+   * Purpose: Elevated surface layer to separate UI regions from the base canvas.
+   * Use for: Navbar, sidebar, visualizer cards, state inspector panels,
+   *          dropdown menus, modals, and secondary/inactive buttons (e.g., Step Back).
+   * Tailwind: bg-secondary, border-secondary
+   */
+  --color-secondary: oklch(40.9% 0.027 195.8);
+
+  /*
+   * PRIMARY (#84A98C) — Muted Sage Green
+   * Purpose: Highest-priority interactive and focus state color.
+   * Use for: Primary action buttons (e.g., Play/Run), currently executing line
+   *          of code highlight, active/selected tree or array node, focus rings,
+   *          active sidebar tab, and playback progress slider fill.
+   * Tailwind: bg-primary, text-primary, border-primary, ring-primary
+   */
+  --color-primary: oklch(69.9% 0.056 146.9);
+
+  /*
+   * ACCENT (#52796F) — Medium Pine-Slate
+   * Purpose: Supporting emphasis, structural dividers, and metadata.
+   * Use for: Subtle card/panel borders, visited or already-traversed nodes,
+   *          edges connecting traversed paths, hover states on secondary surfaces,
+   *          and info badges (e.g., Time/Space Complexity or Difficulty tags).
+   * Tailwind: bg-accent, text-accent, border-accent
+   */
+  --color-accent: oklch(54.2% 0.041 174.4);
 }
