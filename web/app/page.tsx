@@ -49,7 +49,7 @@ export default function Home() {
               </Link>
             </div>
             <p className="mt-5 text-sm text-foreground/55">
-              Upload a code file and explore an AI-generated trace.
+              Upload a code file and trace with LearnByTrace
             </p>
           </div>
 
@@ -168,7 +168,7 @@ export default function Home() {
                 number: "02",
                 title: "Generate a trace",
                 description:
-                  "AlgoLens turns the code into an ordered view of its important execution steps.",
+                  "LearnByTrace turns the code into an ordered view of its important execution steps.",
               },
               {
                 number: "03",

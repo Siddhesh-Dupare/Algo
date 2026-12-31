@@ -105,12 +105,6 @@ function UploaderHeader({
 }) {
   return (
     <div className="flex h-full flex-col gap-4 p-5">
-      <div>
-        <p className="text-xs font-medium uppercase tracking-widest text-secondary">
-          Program Uploader
-        </p>
-        <h1 className="mt-1 text-2xl font-semibold">Upload source code</h1>
-      </div>
       <Uploader onAnimationGenerated={onAnimationGenerated} />
     </div>
   );

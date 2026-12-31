@@ -19,7 +19,7 @@ type UploaderProps = {
 };
 
 export default function Uploader({ onAnimationGenerated }: UploaderProps) {
-  const codeExtensions = [".cpp", ".py", ".js", ".java", ".c", ".ts"];
+  const codeExtensions = [".py"];
   const [file, setFile] = useState<File | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [status, setStatus] = useState("");

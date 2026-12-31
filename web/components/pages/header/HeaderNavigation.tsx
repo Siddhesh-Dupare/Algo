@@ -4,7 +4,7 @@ export default function HeaderNavigation() {
   return (
     <nav
       aria-label="Main navigation"
-      className="flex items-center gap-1 rounded-xl border border-foreground/10 bg-secondary/35 p-1"
+      className="flex items-center gap-1"
     >
       <Link
         href="/"
