@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 
 import Google from "@/components/icons/Google";
 import GitHub from "@/components/icons/GitHub";
-import PileUp from "@/public/Pile_Up.jpg";
+import PileUp from "@/public/Pile_Up.png";
 
 export default function AuthLayout({
   children,

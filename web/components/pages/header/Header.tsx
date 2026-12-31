@@ -9,7 +9,7 @@ export default function Header() {
         <HeaderNavigation />
 
         <Link
-          href="/api/signup"
+          href="/signup"
           className="inline-flex shrink-0 items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-background transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:text-base"
         >
           Get Free Access

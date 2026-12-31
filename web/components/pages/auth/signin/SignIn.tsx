@@ -32,7 +32,7 @@ export default function SignIn() {
       formTitle="Sign In"
       formName="Create Account"
       formDescription="Don't"
-      navLink="/api/signup"
+      navLink="/signup"
     >
       <form id="signin-form" onSubmit={form.handleSubmit(onSubmit)}>
         <FieldGroup>

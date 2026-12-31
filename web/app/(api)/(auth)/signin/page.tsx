@@ -1,4 +1,4 @@
-import SignIn from "@/components/pages/auth/signup/SignIn";
+import SignIn from "@/components/pages/auth/signin/SignIn";
 
 export default function SigninPage() {
   return <SignIn />;
