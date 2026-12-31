@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AlgoLens",
+  title: "LearnByTrace",
   description: "Visualizing your code",
 };
 

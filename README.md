@@ -1,6 +1,6 @@
-# AlgoLens
+# LearnByTrace
 
-AlgoLens is a learning platform that turns uploaded source code into a step-by-step algorithm visualization. The Next.js app sends source code to Groq from a server-side API route, which returns animation JSON for an SDL3 engine compiled to WebAssembly.
+LearnByTrace is a learning platform that turns uploaded source code into a step-by-step algorithm visualization. The Next.js app sends source code to Groq from a server-side API route, which returns animation JSON for an SDL3 engine compiled to WebAssembly.
 
 > **Project status:** The playground, generator flow, and WebAssembly visualizer are implemented. The sign-in and sign-up forms are currently UI-only. The Express/MongoDB authentication backend is a scaffold and is not yet fully connected to the web forms or database.
 
@@ -70,16 +70,16 @@ For local development only, you can start an unauthenticated MongoDB container b
 
 ```bash
 docker run -d \
-  --name algolens-mongodb \
+  --name learnbytrace-mongodb \
   -p 127.0.0.1:27017:27017 \
-  -v algolens-mongo-data:/data/db \
+  -v learnbytrace-mongo-data:/data/db \
   mongo:8.0
 ```
 
 The local connection URI is:
 
 ```env
-MONGODB_URI=mongodb://127.0.0.1:27017/algolens
+MONGODB_URI=mongodb://127.0.0.1:27017/learnbytrace
 ```
 
 This database is not exposed to the network. Do not expose an unauthenticated MongoDB instance publicly or use it as a production database.

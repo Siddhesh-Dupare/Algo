@@ -76,7 +76,7 @@ export default function PlaygroundPage() {
             <iframe
               ref={engineFrameRef}
               title="SDL3 algorithm visualization"
-              src="/engine/algolens-engine.html"
+              src="/engine/learnbytrace-engine.html"
               className="h-full w-full border-0"
             />
             {engineStatus && (
