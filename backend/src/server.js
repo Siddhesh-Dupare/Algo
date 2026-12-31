@@ -37,7 +37,7 @@ export function createApp() {
 
 export async function startServer() {
   await ConnectDB();
-  const PORT = process.env.PORT || 3001;
+  const PORT = process.env.PORT || 5000;
   return createApp().listen(PORT, () => {
     logger.info(`Server is running on http://localhost:${PORT}`);
   });
