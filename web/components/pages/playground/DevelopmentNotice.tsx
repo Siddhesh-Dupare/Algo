@@ -10,8 +10,8 @@ export default function DevelopmentNotice() {
   return (
     <aside
       aria-label="Development notice"
-      className="mx-4 my-3 flex">
-      <div className="min-w-0 flex-1 text-sm leading-6 text-foreground/80">
+      className="relative z-10 px-6 py-4 my-3 flex rounded-xl bg-secondary">
+      <div className="min-w-0 text-sm leading-6 text-foreground/80">
         <p>
           <span className="font-semibold text-foreground">
             LearnByTrace is in active development.
@@ -33,7 +33,10 @@ export default function DevelopmentNotice() {
         aria-label="Dismiss development notice"
         className="text-foreground"
       >
-        <X className="size-4" aria-hidden="true" />
+        <div className="border border-foreground p-2 cursor-pointer rounded-md">
+          <X className="size-4" aria-hidden="true" />
+        </div>
+
       </button>
     </aside>
   );

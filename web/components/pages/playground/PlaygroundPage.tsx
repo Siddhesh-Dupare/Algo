@@ -7,20 +7,19 @@ import {
 } from "@/components/ui/resizable";
 
 import DevelopmentNotice from "./DevelopmentNotice";
+import CodeEditor from "./CodeEditor";
 
 export default function PlaygroundPage() {
   return (
     <div className="relative w-full h-full min-h-0">
-      <div className="flex w-full absolute top-4 left-1/2 -translate-x-1/2 z-10">
-        <div className="flex-1 bg-primary/10 mx-6 rounded-lg">
-          <DevelopmentNotice />
-        </div>
+      <div className="mx-auto absolute top-4 left-1/2 -translate-x-1/2 z-10">
+        <DevelopmentNotice />
       </div>
       <ResizablePanelGroup
         orientation="horizontal"
       >
         <ResizablePanel defaultSize="40%" minSize="25%">
-
+          <CodeEditor />
         </ResizablePanel>
 
         <ResizableHandle withHandle className="bg-primary [&>div]:bg-primary" />
