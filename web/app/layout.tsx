@@ -3,7 +3,8 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
-import { ThemeProvider } from "@/components/provider/ThemeProvider";
+import RouteTransition from "@/components/pages/header/RouteTransition";
+import Header from "@/components/pages/header/Header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -41,14 +42,8 @@ export default function RootLayout({
       )}
     >
       <body className="flex h-dvh flex-col overflow-hidden bg-background">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <main className="min-h-0 flex-1 overflow-auto">{children}</main>
-        </ThemeProvider>
+        <Header />
+        <main className="min-h-0 flex-1 overflow-auto">{children}</main>
       </body>
     </html>
   );

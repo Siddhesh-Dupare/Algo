@@ -7,12 +7,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-import Header from "@/components/pages/header/Header";
-
 export default function Home() {
   return (
     <div className="min-h-full">
-      <Header />
       <section className="relative overflow-hidden px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24">
         <div className="pointer-events-none absolute -left-40 top-12 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
         <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
