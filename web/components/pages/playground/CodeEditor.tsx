@@ -2,7 +2,11 @@
 
 import Editor from "@monaco-editor/react";
 
-export default function CodeEditor() {
+export default function CodeEditor({
+  onCodeChange
+}: {
+    onCodeChange: (code: string) => void;
+}) {
   return (
     <div className="w-full h-full min-h-75">
       <Editor
@@ -15,6 +19,7 @@ export default function CodeEditor() {
           scrollBeyondLastLine: false,
           automaticLayout: true, // Automatically resizes inside ResizablePanel!
         }}
+        onChange={(value) => onCodeChange(value ?? "")}
       />
     </div>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import {
   ResizableHandle,
   ResizablePanel,
@@ -11,6 +13,12 @@ import CodeEditor from "./CodeEditor";
 import Simulation from "./Simulation";
 
 export default function PlaygroundPage() {
+  const [code, setCode] = useState("");
+
+  function handleExecute() {
+    console.log(code);
+  }
+
   return (
     <div className="relative w-full h-full min-h-0 overflow-hidden">
       <div className="mx-auto absolute top-4 left-1/2 -translate-x-1/2 z-10">
@@ -21,9 +29,11 @@ export default function PlaygroundPage() {
         orientation="horizontal"
       >
         <ResizablePanel defaultSize="40%" minSize="25%" className="relative">
-          <CodeEditor />
+          <CodeEditor onCodeChange={setCode} />
           <div className="absolute text-foreground bottom-25 right-15 z-10">
-            <button className="rounded-sm bg-secondary hover:brightness-110 px-4 py-2 cursor-pointer">
+            <button
+              onClick={handleExecute}
+              className="rounded-sm bg-secondary hover:brightness-110 px-4 py-2 cursor-pointer">
               Execute
             </button>
           </div>
