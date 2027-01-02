@@ -16,13 +16,13 @@ const userModel = new mongoose.Schema(
     },
     authProvider: {
       type: String,
-      enum: ['local', 'google', 'github'],
-      default: 'local',
+      enum: ["local", "google", "github"],
+      default: "local",
     },
     password: {
       type: String,
       required: function () {
-        return this.authProvider === 'local';
+        return this.authProvider === "local";
       },
       select: false,
       minLength: 8,

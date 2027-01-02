@@ -392,15 +392,25 @@ export const googleCallbackAuth = async (request, response) => {
       );
     }
 
-    const userResponse = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
-      headers: {
-        Authorization: `Bearer ${tokenData.access_token}`,
+    const userResponse = await fetch(
+      "https://www.googleapis.com/oauth2/v2/userinfo",
+      {
+        headers: {
+          Authorization: `Bearer ${tokenData.access_token}`,
+        },
       },
-    });
+    );
 
     const googleUser = await userResponse.json();
-    if (!userResponse.ok || !googleUser.email || !googleUser.name || googleUser.verified_email !== true) {
-      throw new Error(`Google user-info request failed (${userResponse.status})`);
+    if (
+      !userResponse.ok ||
+      !googleUser.email ||
+      !googleUser.name ||
+      googleUser.verified_email !== true
+    ) {
+      throw new Error(
+        `Google user-info request failed (${userResponse.status})`,
+      );
     }
 
     let user = await User.findOne({ email: googleUser.email });

@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import "dotenv/config";
 
 import authRouter from "./routes/auth.route.js";
-import generateRouter from "./routes/generate.route.js";
+import traceRouter from "./routes/generator.route.js";
 import { ConnectDB } from "./db/db.js";
 
 export function createApp() {
@@ -23,7 +23,7 @@ export function createApp() {
   app.use(express.json());
 
   app.use("/api/auth", authRouter);
-  app.use("/api", generateRouter);
+  app.use("/api", traceRouter);
 
   app.use((err, req, res, next) => {
     logger.error(err);

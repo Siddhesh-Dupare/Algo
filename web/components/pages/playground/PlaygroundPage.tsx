@@ -15,8 +15,27 @@ import Simulation from "./Simulation";
 export default function PlaygroundPage() {
   const [code, setCode] = useState("");
 
-  function handleExecute() {
-    console.log(code);
+  async function handleExecute() {
+    try {
+      const response = await fetch("http://localhost:5000/api/trace", {
+        method: 'POST',
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ code })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.errors);
+      }
+
+        console.log(result);
+    } catch (error: unknown) {
+      console.log(`Failed to execute ${error}`);
+    }
   }
 
   return (
