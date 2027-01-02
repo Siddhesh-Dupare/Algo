@@ -39,7 +39,7 @@ export default function RootLayout({
       )}
     >
       <body className="flex h-dvh flex-col overflow-hidden bg-background">
-        <main className="min-h-0 flex-1 overflow-auto">{children}</main>
+        <main className="min-h-0 flex-1 flex-col overflow-auto">{children}</main>
       </body>
     </html>
   );
